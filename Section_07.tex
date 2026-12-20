@@ -1,0 +1,2376 @@
+\clearpage
+
+\begin{center}
+    {\LARGE\bfseries SECTION 07}\\[5pt]
+    {\Large\bfseries Area Under Curves and Between Curves}\\[5pt]
+\end{center}
+
+\vspace{4pt}
+\hrule
+\vspace{10pt}
+
+%================================================
+% PART 1: FUNDAMENTAL THEORY
+%================================================
+
+\section{Area}
+
+The area under a curve is the region enclosed by the graph
+of a function \(y=f(x)\), the \(x\)-axis, and two vertical
+boundaries \(x=a\) and \(x=b\).
+
+The area is calculated using definite integration:
+
+\[
+\boxed{A=\int_a^b f(x)\,dx}
+\]
+
+This formula gives the signed area. If the curve lies
+below the \(x\)-axis, the actual geometric area is negative
+of the integral over that interval.
+
+
+\subsection{Area Under One Curve}
+
+When a curve lies above the \(x\)-axis:
+
+\[
+\boxed{A=\int_a^b f(x)\,dx}
+\]
+
+Here:
+\begin{itemize}
+    \item \(f(x)\) = Upper boundary
+    \item \(y=0\) = Lower boundary
+    \item \(a\) = Lower integration limit
+    \item \(b\) = Upper integration limit
+\end{itemize}
+
+If the curve crosses the \(x\)-axis, split the interval
+at the crossing points and calculate the geometric area
+using absolute values.
+
+
+
+\subsection{Area Between Two Curves}
+
+For two curves, the area is calculated by subtracting
+the lower curve from the upper curve.
+
+\[
+\boxed{
+A=\int_a^b
+\left[f(x)-g(x)\right]dx
+}
+\]
+
+Where:
+\begin{itemize}
+    \item \(f(x)\) = Upper curve
+    \item \(g(x)\) = Lower curve
+    \item \(a,b\) = Intersection limits or given boundaries
+\end{itemize}
+
+\textbf{How to Identify Upper and Lower Curves}
+
+Follow these steps:
+
+\begin{enumerate}
+    \item Find the intersection points of both curves.
+    \item Select a test value between the intersection points.
+    \item Substitute the test value into both equations.
+    \item The equation with the larger \(y\)-value is the
+    upper curve.
+    \item The equation with the smaller \(y\)-value is the
+    lower curve.
+\end{enumerate}
+
+\textquotedblleft{How to Determine Integration Limits}
+
+For two intersecting curves:
+
+\[
+f(x)=g(x)
+\]
+
+Solve this equation to obtain the intersection points.
+
+The corresponding \(x\)-coordinates determine the
+integration limits.
+
+
+%================================================
+% PART 4: DETAILED MATHEMATICAL SOLUTIONS
+%================================================
+\newpage
+\subsection{Detailed Mathematical Solutions}
+
+
+%================================================
+% PROBLEM 1: AREA UNDER y = x^2
+%================================================
+
+\textbf{Problem 1:} Area Under \(y=x^2\), Find the area under the curve.
+
+{Given:}
+
+\[
+y=x^2,\qquad x=1,\qquad x=3
+\]
+
+%================================================
+% GRAPH VISUALIZATION
+%================================================
+
+{Graphical Representation:}
+
+The following graph represents the area under
+the curve \(y=x^2\), between \(x=1\) and \(x=3\).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=8cm,
+    axis lines=middle,
+    axis line style={black, thick, -Stealth},
+    xmin=0,
+    xmax=3.5,
+    ymin=0,
+    ymax=10,
+    xlabel={$x$},
+    ylabel={$y$},
+    xlabel style={
+        at={(axis description cs:1,0)},
+        anchor=west
+    },
+    ylabel style={
+        at={(axis description cs:0,1)},
+        anchor=south
+    },
+    xtick={0,1,2,3},
+    ytick={0,1,2,3,4,5,6,7,8,9},
+    tick label style={font=\small},
+    grid=major,
+    grid style={gray!20, very thin},
+    samples=150,
+    enlargelimits=false,
+    clip=false,
+    axis background/.style={fill=white},
+    legend style={
+        at={(0.03,0.97)},
+        anchor=north west,
+        draw=none,
+        fill=white,
+        font=\small
+    }
+]
+
+% Curve y = x^2
+\addplot[
+    black,
+    very thick,
+    domain=0:3.2
+] {x^2};
+
+\addlegendentry{$y=x^2$}
+
+% Hatched area between x=1 and x=3
+\addplot[
+    draw=black,
+    pattern=north east lines,
+    pattern color=blue!65,
+    domain=1:3,
+    thick
+] {x^2} \closedcycle;
+
+% Boundary lines
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {(1,0)(1,1)};
+
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {(3,0)(3,9)};
+
+% Boundary markers
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2pt,
+    black
+] coordinates {(1,1)(3,9)};
+
+% Curve label
+\node[
+    font=\small\bfseries,
+    above right
+] at (axis cs:2.5,6.25) {$y=x^2$};
+
+% Shaded region label
+\node[
+    font=\small\bfseries,
+    fill=white,
+    inner sep=3pt
+] at (axis cs:2,3.2) {Shaded Area};
+
+% Boundary labels
+\node[
+    font=\small,
+    below
+] at (axis cs:1,0) {$x=1$};
+
+\node[
+    font=\small,
+    below
+] at (axis cs:3,0) {$x=3$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+
+{Step 1: Formula}
+
+\[
+A=\int_a^b f(x)\,dx
+\]
+
+{Step 2: Substitution}
+
+\[
+A=\int_1^3 x^2\,dx
+\]
+
+{Step 3: Integration}
+
+Using the power rule:
+
+\[
+\int x^n\,dx=\frac{x^{n+1}}{n+1}+C
+\]
+
+Therefore,
+
+\[
+A=\left[\frac{x^3}{3}\right]_1^3
+\]
+
+{Step 4: Apply Limits}
+
+\[
+A=\frac{3^3}{3}-\frac{1^3}{3}
+\]
+
+\[
+A=9-\frac{1}{3}
+\]
+
+\[
+\boxed{A=\frac{26}{3}\text{ square units}}
+\]
+
+{Interpretation:}
+
+The shaded region represents the required area
+bounded by the curve \(y=x^2\), the \(x\)-axis,
+and the vertical lines \(x=1\) and \(x=3\).
+
+Therefore,
+
+\[
+\boxed{\text{Area}=\frac{26}{3}
+\text{ square units}}
+\]
+
+
+
+
+%================================================
+% PROBLEM 2: AREA UNDER y = 2x + 1
+%================================================
+
+\textbf{Problem 2:} Area Under \(y=2x+1\), Find the area under the curve.
+
+{Given:}
+
+\[
+y=2x+1,\qquad x=0,\qquad x=3
+\]
+
+%================================================
+% GRAPH VISUALIZATION
+%================================================
+
+{Graphical Representation:}
+
+The following graph represents the area under
+the curve \(y=2x+1\), between \(x=0\) and \(x=3\).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=8cm,
+    axis lines=middle,
+    axis line style={black, thick, -Stealth},
+    xmin=0,
+    xmax=3.5,
+    ymin=0,
+    ymax=8,
+    xlabel={$x$},
+    ylabel={$y$},
+    xlabel style={
+        at={(axis description cs:1,0)},
+        anchor=west
+    },
+    ylabel style={
+        at={(axis description cs:0,1)},
+        anchor=south
+    },
+    xtick={0,1,2,3},
+    ytick={0,1,2,3,4,5,6,7,8},
+    tick label style={font=\small},
+    grid=major,
+    grid style={gray!20, very thin},
+    samples=150,
+    enlargelimits=false,
+    clip=false,
+    axis background/.style={fill=white},
+    legend style={
+        at={(0.03,0.97)},
+        anchor=north west,
+        draw=none,
+        fill=white,
+        font=\small
+    }
+]
+
+% Curve y = 2x + 1
+\addplot[
+    black,
+    very thick,
+    domain=0:3.2
+] {2*x+1};
+
+\addlegendentry{$y=2x+1$}
+
+% Hatched area between x=0 and x=3
+\addplot[
+    draw=black,
+    pattern=north east lines,
+    pattern color=blue!65,
+    domain=0:3,
+    thick
+] {2*x+1} \closedcycle;
+
+% Boundary lines
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {(0,0)(0,1)};
+
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {(3,0)(3,7)};
+
+% Boundary markers
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2pt,
+    black
+] coordinates {(0,1)(3,7)};
+
+% Curve label
+\node[
+    font=\small\bfseries,
+    above left
+] at (axis cs:2.5,6) {$y=2x+1$};
+
+% Shaded area label
+\node[
+    font=\small\bfseries,
+    fill=white,
+    inner sep=3pt
+] at (axis cs:1.5,2.5) {Shaded Area};
+
+% Boundary labels
+\node[
+    font=\small,
+    below right
+] at (axis cs:0,0) {$x=0$};
+
+\node[
+    font=\small,
+    below
+] at (axis cs:3,0) {$x=3$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+
+%================================================
+% MATHEMATICAL SOLUTION
+%================================================
+
+{Step 1: Formula}
+
+The area under a curve is given by:
+
+\[
+A=\int_a^b f(x)\,dx
+\]
+
+{Step 2: Substitution}
+
+Here, \(f(x)=2x+1\), \(a=0\), and \(b=3\).
+
+Therefore,
+
+\[
+A=\int_0^3(2x+1)\,dx
+\]
+
+{Step 3: Integration}
+
+Using the power rule:
+
+\[
+\int x^n\,dx=\frac{x^{n+1}}{n+1}+C
+\]
+
+Therefore,
+
+\[
+A=\left[\frac{2x^2}{2}+x\right]_0^3
+\]
+
+Simplifying,
+
+\[
+A=[x^2+x]_0^3
+\]
+
+{Step 4: Apply Limits}
+
+\[
+A=(3^2+3)-(0^2+0)
+\]
+
+\[
+A=(9+3)-(0+0)
+\]
+
+\[
+A=12-0
+\]
+
+\[
+\boxed{A=12\text{ square units}}
+\]
+
+%================================================
+% INTERPRETATION
+%================================================
+
+{Interpretation:}
+
+The shaded region represents the required area
+bounded by the curve \(y=2x+1\), the \(x\)-axis,
+and the vertical lines \(x=0\) and \(x=3\).
+
+Therefore,
+
+\[
+\boxed{\text{Area}=12\text{ square units}}
+\]
+
+%================================================
+% PROBLEM 3: AREA BETWEEN TWO CURVES
+%================================================
+
+\newpage
+\textbf{Problem 3:} Area Between \(y=x^2\) and \(y=x+2\), Find the area enclosed between the two curves.
+
+{Given:}
+
+\[
+y_1=x^2,\qquad y_2=x+2
+\]
+
+%================================================
+% GRAPH VISUALIZATION
+%================================================
+
+{Graphical Representation:}
+
+The following graph represents the enclosed area
+between the curves \(y=x^2\) and \(y=x+2\),
+from their intersection points \(x=-1\) to \(x=2\).
+
+\begin{center}
+
+\begin{tikzpicture}
+
+\begin{axis}[
+    width=12cm,
+    height=8cm,
+    axis lines=middle,
+    axis line style={black, thick, -Stealth},
+    xmin=-1.5,
+    xmax=2.5,
+    ymin=-0.5,
+    ymax=5.5,
+    xlabel={$x$},
+    ylabel={$y$},
+    xlabel style={
+        at={(axis description cs:1,0)},
+        anchor=west
+    },
+    ylabel style={
+        at={(axis description cs:0,1)},
+        anchor=south
+    },
+    xtick={-1,0,1,2},
+    ytick={0,1,2,3,4,5},
+    tick label style={font=\small},
+    grid=major,
+    grid style={gray!20, very thin},
+    samples=200,
+    enlargelimits=false,
+    clip=false,
+    axis background/.style={fill=white},
+    legend style={
+        at={(0.03,0.97)},
+        anchor=north west,
+        draw=none,
+        fill=white,
+        font=\small
+    }
+]
+
+%================================================
+% DIAGONAL HATCHING INSIDE ENCLOSED REGION
+%================================================
+
+\begin{scope}
+
+    % Clip the area between the two curves
+    \clip
+        (axis cs:-1,1)
+        --
+        (axis cs:2,4)
+        --
+        plot[
+            domain=2:-1,
+            samples=200,
+            variable=\t
+        ]
+        (axis cs:\t,{\t*\t})
+        -- cycle;
+
+    % Diagonal hatching pattern
+    \fill[
+        pattern=north east lines,
+        pattern color=blue!70
+    ]
+    (axis cs:-1.5,-0.5) rectangle (axis cs:2.5,5.5);
+
+\end{scope}
+
+%================================================
+% ORIGINAL CURVES
+%================================================
+
+% Upper curve: y = x + 2
+\addplot[
+    black,
+    very thick,
+    domain=-1.3:2.3
+] {x+2};
+
+\addlegendentry{$y=x+2$}
+
+% Lower curve: y = x^2
+\addplot[
+    gray!75!black,
+    very thick,
+    domain=-1.3:2.3
+] {x^2};
+
+\addlegendentry{$y=x^2$}
+
+%================================================
+% INTERSECTION POINTS
+%================================================
+
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2.2pt,
+    black
+] coordinates {
+    (-1,1)
+    (2,4)
+};
+
+%================================================
+% VERTICAL BOUNDARIES
+%================================================
+
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {
+    (-1,0)
+    (-1,1)
+};
+
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {
+    (2,0)
+    (2,4)
+};
+
+%================================================
+% CURVE LABELS
+%================================================
+
+\node[
+    font=\small\bfseries,
+    above left,
+    fill=white,
+    inner sep=2pt
+] at (axis cs:1.5,3.5) {$y=x+2$};
+
+\node[
+    font=\small\bfseries,
+    below right,
+    fill=white,
+    inner sep=2pt
+] at (axis cs:1.5,2.25) {$y=x^2$};
+
+%================================================
+% ENCLOSED AREA LABEL
+%================================================
+
+\node[
+    font=\small\bfseries,
+    fill=white,
+    inner sep=3pt
+] at (axis cs:0.5,1.7) {Enclosed Area};
+
+%================================================
+% INTERSECTION LABELS
+%================================================
+
+\node[
+    font=\small,
+    above left
+] at (axis cs:-1,1) {$(-1,1)$};
+
+\node[
+    font=\small,
+    above right
+] at (axis cs:2,4) {$(2,4)$};
+
+%================================================
+% BOUNDARY LABELS
+%================================================
+
+\node[
+    font=\small,
+    below
+] at (axis cs:-1,0) {$x=-1$};
+
+\node[
+    font=\small,
+    below
+] at (axis cs:2,0) {$x=2$};
+
+\end{axis}
+
+\end{tikzpicture}
+
+\end{center}
+
+
+%================================================
+% MATHEMATICAL SOLUTION
+%================================================
+
+{Step 1: Find Intersection Points}
+
+Equating both equations:
+
+\[
+x^2=x+2
+\]
+
+Rearranging,
+
+\[
+x^2-x-2=0
+\]
+
+Factorizing,
+
+\[
+(x-2)(x+1)=0
+\]
+
+Therefore,
+
+\[
+x=2,\qquad x=-1
+\]
+
+Hence, the integration limits are:
+
+\[
+a=-1,\qquad b=2
+\]
+
+{Step 2: Identify Upper and Lower Curves}
+
+Taking \(x=0\):
+
+For the first curve,
+
+\[
+y_1=0^2=0
+\]
+
+For the second curve,
+
+\[
+y_2=0+2=2
+\]
+
+Therefore,
+
+\[
+\text{Upper Curve}=x+2
+\]
+
+\[
+\text{Lower Curve}=x^2
+\]
+
+{Step 3: Apply Formula}
+
+The area between two curves is given by:
+
+\[
+A=\int_a^b
+[\text{Upper Curve}-\text{Lower Curve}]\,dx
+\]
+
+Substituting the values,
+
+\[
+A=\int_{-1}^{2}[(x+2)-x^2]\,dx
+\]
+
+{Step 4: Integration}
+
+Using the power rule:
+
+\[
+\int x^n\,dx=
+\frac{x^{n+1}}{n+1}+C
+\]
+
+Therefore,
+
+\[
+A=\int_{-1}^{2}(x+2-x^2)\,dx
+\]
+
+\[
+A=\left[
+\frac{x^2}{2}+2x-\frac{x^3}{3}
+\right]_{-1}^{2}
+\]
+
+{Step 5: Apply Limits}
+
+Putting the upper limit \(x=2\):
+
+\[
+=\frac{2^2}{2}+2(2)-\frac{2^3}{3}
+\]
+
+\[
+=2+4-\frac{8}{3}
+\]
+
+\[
+=\frac{10}{3}
+\]
+
+Putting the lower limit \(x=-1\):
+
+\[
+=\frac{(-1)^2}{2}+2(-1)-\frac{(-1)^3}{3}
+\]
+
+\[
+=\frac12-2+\frac13
+\]
+
+\[
+=-\frac76
+\]
+
+Therefore,
+
+\[
+A=\frac{10}{3}-\left(-\frac76\right)
+\]
+
+\[
+A=\frac{20}{6}+\frac76
+\]
+
+\[
+A=\frac{27}{6}
+\]
+
+\[
+\boxed{A=\frac92\text{ square units}}
+\]
+
+%================================================
+% INTERPRETATION
+%================================================
+
+{Interpretation:}
+
+The shaded region represents the enclosed area
+between the upper curve \(y=x+2\) and the lower
+curve \(y=x^2\), bounded by their intersection
+points \(x=-1\) and \(x=2\).
+
+Therefore,
+
+\[
+\boxed{\text{Area}=\frac92\text{ square units}}
+\]
+
+
+
+%================================================
+% PROBLEM 4: AREA BETWEEN TWO CURVES
+%================================================
+
+\newpage
+\textbf{Problem 4:} Area Between \(y=x^2+1\) and \(y=10\), Find the area enclosed between the two curves.
+
+{Given:}
+
+\[
+y_1=x^2+1,\qquad y_2=10
+\]
+
+%================================================
+% GRAPH VISUALIZATION
+%================================================
+
+{Graphical Representation:}
+
+The following graph represents the enclosed region
+between the parabola \(y=x^2+1\) and the horizontal
+line \(y=10\), from \(x=-3\) to \(x=3\).
+
+\begin{center}
+
+\begin{tikzpicture}
+
+\begin{axis}[
+    width=13cm,
+    height=8.5cm,
+    axis lines=middle,
+    axis line style={black, thick, -Stealth},
+    xmin=-4,
+    xmax=4,
+    ymin=0,
+    ymax=12,
+    xlabel={$x$},
+    ylabel={$y$},
+    xlabel style={
+        at={(axis description cs:1,0)},
+        anchor=west
+    },
+    ylabel style={
+        at={(axis description cs:0,1)},
+        anchor=south
+    },
+    xtick={-3,-2,-1,0,1,2,3},
+    ytick={0,2,4,6,8,10,12},
+    tick label style={font=\small},
+    grid=major,
+    grid style={gray!20, very thin},
+    samples=200,
+    enlargelimits=false,
+    clip=false,
+    axis background/.style={fill=white},
+    legend style={
+        at={(0.02,0.98)},
+        anchor=north west,
+        draw=none,
+        fill=white,
+        font=\small
+    }
+]
+
+%================================================
+% DIAGONAL HATCHING INSIDE ENCLOSED REGION
+%================================================
+
+\begin{scope}
+
+    % Clip the area between the parabola and y = 10
+    \clip
+        (axis cs:-3,10)
+        --
+        (axis cs:3,10)
+        --
+        plot[
+            domain=3:-3,
+            samples=200,
+            variable=\t
+        ]
+        (axis cs:\t,{\t*\t+1})
+        -- cycle;
+
+    % Diagonal hatching pattern
+    \fill[
+        pattern=north east lines,
+        pattern color=blue!70
+    ]
+    (axis cs:-4,0) rectangle (axis cs:4,12);
+
+\end{scope}
+
+%================================================
+% ORIGINAL CURVES
+%================================================
+
+% Parabola: y = x^2 + 1
+\addplot[
+    black,
+    very thick,
+    domain=-3.5:3.5
+] {x^2+1};
+
+\addlegendentry{$y=x^2+1$}
+
+% Horizontal line: y = 10
+\addplot[
+    gray!75!black,
+    very thick,
+    domain=-3.5:3.5
+] {10};
+
+\addlegendentry{$y=10$}
+
+%================================================
+% INTERSECTION POINTS
+%================================================
+
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2.2pt,
+    black
+] coordinates {
+    (-3,10)
+    (3,10)
+};
+
+%================================================
+% VERTICAL BOUNDARIES
+%================================================
+
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {
+    (-3,0)
+    (-3,10)
+};
+
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {
+    (3,0)
+    (3,10)
+};
+
+%================================================
+% CURVE LABELS
+%================================================
+
+\node[
+    font=\small\bfseries,
+    above right,
+    fill=white,
+    inner sep=2pt
+] at (axis cs:2,5) {$y=x^2+1$};
+
+\node[
+    font=\small\bfseries,
+    above,
+    fill=white,
+    inner sep=2pt
+] at (axis cs:1.35,10) {$y=10$};
+
+%================================================
+% ENCLOSED REGION LABEL
+%================================================
+
+\node[
+    font=\small\bfseries,
+    fill=white,
+    inner sep=3pt
+] at (axis cs:0,7.3) {Enclosed Region};
+
+%================================================
+% INTERSECTION LABELS
+%================================================
+
+\node[
+    font=\small,
+    above left
+] at (axis cs:-3,10) {$(-3,10)$};
+
+\node[
+    font=\small,
+    above right
+] at (axis cs:3,10) {$(3,10)$};
+
+%================================================
+% BOUNDARY LABELS
+%================================================
+
+\node[
+    font=\small,
+    below
+] at (axis cs:-3,0) {$x=-3$};
+
+\node[
+    font=\small,
+    below
+] at (axis cs:3,0) {$x=3$};
+
+\end{axis}
+
+\end{tikzpicture}
+
+\end{center}
+
+
+
+
+
+%================================================
+% MATHEMATICAL SOLUTION
+%================================================
+
+{Step 1: Find Intersection Points}
+
+Equating both equations:
+
+\[
+x^2+1=10
+\]
+
+Rearranging,
+
+\[
+x^2=10-1
+\]
+
+\[
+x^2=9
+\]
+
+Taking square roots,
+
+\[
+x=\pm3
+\]
+
+Therefore, the integration limits are:
+
+\[
+a=-3,\qquad b=3
+\]
+
+{Step 2: Identify Upper and Lower Curves}
+
+The horizontal line \(y=10\) is the upper curve.
+
+The parabola \(y=x^2+1\) is the lower curve.
+
+Therefore,
+
+\[
+\text{Upper Curve}=10
+\]
+
+\[
+\text{Lower Curve}=x^2+1
+\]
+
+{Step 3: Apply Formula}
+
+The area between two curves is given by:
+
+\[
+A=\int_a^b
+[\text{Upper Curve}-\text{Lower Curve}]\,dx
+\]
+
+Substituting the values,
+
+\[
+A=\int_{-3}^{3}[10-(x^2+1)]\,dx
+\]
+
+Simplifying,
+
+\[
+A=\int_{-3}^{3}(9-x^2)\,dx
+\]
+
+{Step 4: Integration}
+
+Using the power rule:
+
+\[
+\int x^n\,dx=
+\frac{x^{n+1}}{n+1}+C
+\]
+
+Therefore,
+
+\[
+A=\int_{-3}^{3}(9-x^2)\,dx
+\]
+
+\[
+A=\left[9x-\frac{x^3}{3}\right]_{-3}^{3}
+\]
+
+{Step 5: Apply Limits}
+
+Putting the upper limit \(x=3\):
+
+\[
+=9(3)-\frac{3^3}{3}
+\]
+
+\[
+=27-\frac{27}{3}
+\]
+
+\[
+=27-9=18
+\]
+
+Putting the lower limit \(x=-3\):
+
+\[
+=9(-3)-\frac{(-3)^3}{3}
+\]
+
+\[
+=-27-\frac{-27}{3}
+\]
+
+\[
+=-27+9=-18
+\]
+
+Therefore,
+
+\[
+A=18-(-18)
+\]
+
+\[
+A=18+18
+\]
+
+\[
+\boxed{A=36\text{ square units}}
+\]
+
+%================================================
+% INTERPRETATION
+%================================================
+
+{Interpretation:}
+
+The shaded region represents the enclosed area
+between the upper horizontal line \(y=10\) and
+the lower parabola \(y=x^2+1\), bounded by their
+intersection points \(x=-3\) and \(x=3\).
+
+Therefore,
+
+\[
+\boxed{\text{Area}=36\text{ square units}}
+\]
+
+
+%------------------------------------------------
+% PROBLEM 5
+%------------------------------------------------
+
+
+
+
+%================================================
+% PROBLEM 5: AREA BETWEEN TWO CURVES
+%================================================
+
+\newpage
+\textbf{Problem 5:} Area Between \(y=x^2\) and \(y=6x-x^2\), Find the area enclosed between the two curves.
+
+{Given:}
+
+\[
+y_1=x^2,\qquad y_2=6x-x^2
+\]
+
+
+%================================================
+% GRAPH VISUALIZATION
+%================================================
+
+{Graphical Representation:}
+
+The following graph represents the enclosed area
+between the parabolas \(y=x^2\) and \(y=6x-x^2\),
+from their intersection points \(x=0\) to \(x=3\).
+
+\begin{center}
+
+\begin{tikzpicture}
+
+\begin{axis}[
+    width=12cm,
+    height=8cm,
+    axis lines=middle,
+    axis line style={black, thick, -Stealth},
+    xmin=-0.5,
+    xmax=3.5,
+    ymin=-1,
+    ymax=10,
+    xlabel={$x$},
+    ylabel={$y$},
+    xlabel style={
+        at={(axis description cs:1,0)},
+        anchor=west
+    },
+    ylabel style={
+        at={(axis description cs:0,1)},
+        anchor=south
+    },
+    xtick={0,1,2,3},
+    ytick={0,2,4,6,8,10},
+    tick label style={font=\small},
+    grid=major,
+    grid style={gray!20, very thin},
+    samples=200,
+    enlargelimits=false,
+    clip=false,
+    axis background/.style={fill=white},
+    legend style={
+        at={(0.03,0.97)},
+        anchor=north west,
+        draw=none,
+        fill=white,
+        font=\small
+    }
+]
+
+%================================================
+% DIAGONAL HATCHING INSIDE ENCLOSED REGION
+%================================================
+
+\begin{scope}
+
+    % Clip the area between the two parabolas
+    \clip
+        (axis cs:0,0)
+        --
+        plot[
+            domain=0:3,
+            samples=200,
+            variable=\t
+        ]
+        (axis cs:\t,{6*\t-\t*\t})
+        --
+        plot[
+            domain=3:0,
+            samples=200,
+            variable=\t
+        ]
+        (axis cs:\t,{\t*\t})
+        -- cycle;
+
+    % Diagonal hatching pattern
+    \fill[
+        pattern=north east lines,
+        pattern color=blue!70
+    ]
+    (axis cs:-0.5,-1) rectangle (axis cs:3.5,10);
+
+\end{scope}
+
+%================================================
+% ORIGINAL CURVES
+%================================================
+
+% Lower curve: y = x^2
+\addplot[
+    black,
+    very thick,
+    domain=-0.3:3.3
+] {x^2};
+
+\addlegendentry{$y=x^2$}
+
+% Upper curve: y = 6x - x^2
+\addplot[
+    gray!75!black,
+    very thick,
+    domain=-0.3:3.3
+] {6*x-x^2};
+
+\addlegendentry{$y=6x-x^2$}
+
+%================================================
+% INTERSECTION POINTS
+%================================================
+
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2.2pt,
+    black
+] coordinates {(0,0)(3,9)};
+
+% Vertical boundary at x = 3
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {(3,0)(3,9)};
+
+%================================================
+% CURVE LABELS
+%================================================
+
+\node[
+    font=\small\bfseries,
+    above
+] at (axis cs:1.5,7.5) {$y=6x-x^2$};
+
+\node[
+    font=\small\bfseries,
+    below right,
+    fill=white,
+    inner sep=2pt
+] at (axis cs:2.5,5.5) {$y=x^2$};
+
+%================================================
+% ENCLOSED AREA LABEL
+%================================================
+
+\node[
+    font=\small\bfseries,
+    fill=white,
+    inner sep=3pt
+] at (axis cs:1.5,3.5) {Enclosed Area};
+
+%================================================
+% INTERSECTION LABELS
+%================================================
+
+\node[
+    font=\small,
+    below left
+] at (axis cs:0,0) {$(0,0)$};
+
+\node[
+    font=\small,
+    above right
+] at (axis cs:3,9) {$(3,9)$};
+
+% Boundary label
+\node[
+    font=\small,
+    below
+] at (axis cs:3,0) {$x=3$};
+
+\end{axis}
+
+\end{tikzpicture}
+
+\end{center}
+
+
+
+%================================================
+% MATHEMATICAL SOLUTION
+%================================================
+
+{Step 1: Find Intersection Points}
+
+Equating both equations:
+
+\[
+x^2=6x-x^2
+\]
+
+Rearranging,
+
+\[
+2x^2-6x=0
+\]
+
+Taking common factor,
+
+\[
+2x(x-3)=0
+\]
+
+Therefore,
+
+\[
+x=0,\qquad x=3
+\]
+
+Hence, the integration limits are:
+
+\[
+a=0,\qquad b=3
+\]
+
+{Step 2: Identify Upper and Lower Curves}
+
+Taking \(x=1\):
+
+For the first curve,
+
+\[
+y_1=(1)^2=1
+\]
+
+For the second curve,
+
+\[
+y_2=6(1)-(1)^2
+\]
+
+\[
+y_2=6-1=5
+\]
+
+Therefore,
+
+\[
+\text{Upper Curve}=6x-x^2
+\]
+
+\[
+\text{Lower Curve}=x^2
+\]
+
+{Step 3: Apply Formula}
+
+The area between two curves is given by:
+
+\[
+A=\int_a^b
+[\text{Upper Curve}-\text{Lower Curve}]\,dx
+\]
+
+Substituting the values,
+
+\[
+A=\int_0^3[(6x-x^2)-x^2]\,dx
+\]
+
+Simplifying,
+
+\[
+A=\int_0^3(6x-2x^2)\,dx
+\]
+
+{Step 4: Integration}
+
+Using the power rule:
+
+\[
+\int x^n\,dx=
+\frac{x^{n+1}}{n+1}+C
+\]
+
+Therefore,
+
+\[
+A=\int_0^3(6x-2x^2)\,dx
+\]
+
+\[
+A=\left[
+\frac{6x^2}{2}-\frac{2x^3}{3}
+\right]_0^3
+\]
+
+Simplifying,
+
+\[
+A=\left[
+3x^2-\frac{2x^3}{3}
+\right]_0^3
+\]
+
+{Step 5: Apply Limits}
+
+Putting the upper limit \(x=3\):
+
+\[
+=3(3)^2-\frac{2(3)^3}{3}
+\]
+
+\[
+=3(9)-\frac{2(27)}{3}
+\]
+
+\[
+=27-18
+\]
+
+\[
+=9
+\]
+
+Putting the lower limit \(x=0\):
+
+\[
+=3(0)^2-\frac{2(0)^3}{3}
+\]
+
+\[
+=0
+\]
+
+Therefore,
+
+\[
+A=9-0
+\]
+
+\[
+\boxed{A=9\text{ square units}}
+\]
+
+%================================================
+% INTERPRETATION
+%================================================
+
+{Interpretation:}
+
+The shaded region represents the enclosed area
+between the upper parabola \(y=6x-x^2\) and
+the lower parabola \(y=x^2\), bounded by their
+intersection points \(x=0\) and \(x=3\).
+
+Therefore,
+
+\[
+\boxed{\text{Area}=9\text{ square units}}
+\]
+
+
+%================================================
+% PROBLEM 6: AREA OF A CIRCLE
+%================================================
+
+\newpage
+\textbf{Problem 6:} Area of a Circle, Find the area of the circle using integration.
+
+\textbf{Given:}
+
+\[
+x^2+y^2=a^2
+\]
+
+%================================================
+% GRAPH VISUALIZATION
+%================================================
+
+{Graphical Representation:}
+
+The following graph represents a circle with
+radius \(a\), centered at the origin \((0,0)\).
+
+The total area is calculated by finding the
+first quadrant area and multiplying it by four.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=9cm,
+    axis lines=middle,
+    axis line style={black, thick, -Stealth},
+    xmin=-4,
+    xmax=4,
+    ymin=-4,
+    ymax=4,
+    xlabel={$x$},
+    ylabel={$y$},
+    xlabel style={
+        at={(axis description cs:1,0)},
+        anchor=west
+    },
+    ylabel style={
+        at={(axis description cs:0,1)},
+        anchor=south
+    },
+    xtick={-3,-2,-1,0,1,2,3},
+    ytick={-3,-2,-1,0,1,2,3},
+    tick label style={font=\small},
+    grid=major,
+    grid style={gray!20, very thin},
+    samples=300,
+    enlargelimits=false,
+    clip=false,
+    axis equal image,
+    axis background/.style={fill=white}
+]
+
+% First quadrant hatched area
+\addplot[
+    draw=black,
+    pattern=north east lines,
+    pattern color=blue!65,
+    domain=0:90,
+    samples=150,
+    thick
+] ({3*cos(x)},{3*sin(x)}) \closedcycle;
+
+% Complete circle
+\addplot[
+    black,
+    very thick,
+    domain=0:360,
+    samples=300
+] ({3*cos(x)},{3*sin(x)});
+
+% Radius along x-axis
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {(0,0)(3,0)};
+
+% Radius along y-axis
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {(0,0)(0,3)};
+
+% Radius markers
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2.2pt,
+    black
+] coordinates {(0,0)(3,0)(0,3)};
+
+% Radius labels
+\node[
+    font=\small\bfseries,
+    below
+] at (axis cs:1.5,0) {$a$};
+
+\node[
+    font=\small\bfseries,
+    left
+] at (axis cs:0,1.5) {$a$};
+
+% Circle equation label
+\node[
+    font=\small\bfseries,
+    fill=white,
+    inner sep=2pt
+] at (axis cs:2.05,2.3)
+{$x^2+y^2=a^2$};
+
+% First quadrant label
+\node[
+    font=\small\bfseries,
+    fill=white,
+    inner sep=3pt
+] at (axis cs:1.15,1.1)
+{First Quadrant};
+
+% Center label
+\node[
+    font=\small,
+    below left
+] at (axis cs:0,0) {$(0,0)$};
+
+% Quadrant labels
+\node[font=\small\bfseries]
+at (axis cs:-1.5,1.5) {II};
+
+\node[font=\small\bfseries]
+at (axis cs:-1.5,-1.5) {III};
+
+\node[font=\small\bfseries]
+at (axis cs:1.5,-1.5) {IV};
+
+\node[font=\small\bfseries]
+at (axis cs:2.3,0.5) {I};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+%================================================
+% MATHEMATICAL SOLUTION
+%================================================
+
+{Step 1: Express \(y\) in Terms of \(x\)}
+
+The equation of the circle is:
+
+\[
+x^2+y^2=a^2
+\]
+
+Rearranging,
+
+\[
+y^2=a^2-x^2
+\]
+
+Taking the positive square root for the upper half:
+
+\[
+y=\sqrt{a^2-x^2}
+\]
+
+Due to symmetry, all four quadrants
+have equal areas.
+
+Therefore,
+
+\[
+\text{Total Area}=4\times
+\text{First Quadrant Area}
+\]
+
+{Step 2: Apply Formula}
+
+The area under a curve is given by:
+
+\[
+A=\int_a^b f(x)\,dx
+\]
+
+For the first quadrant:
+
+\[
+A=4\int_0^a\sqrt{a^2-x^2}\,dx
+\]
+
+{Step 3: Trigonometric Substitution}
+
+Let,
+
+\[
+x=a\sin\theta
+\]
+
+Differentiating both sides:
+
+\[
+dx=a\cos\theta\,d\theta
+\]
+
+Now,
+
+\[
+\sqrt{a^2-x^2}
+\]
+
+Substituting \(x=a\sin\theta\):
+
+\[
+=\sqrt{a^2-a^2\sin^2\theta}
+\]
+
+Taking common factor:
+
+\[
+=a\sqrt{1-\sin^2\theta}
+\]
+
+Using the identity:
+
+\[
+1-\sin^2\theta=\cos^2\theta
+\]
+
+Therefore,
+
+\[
+\sqrt{a^2-x^2}=a\cos\theta
+\]
+
+Limits:
+
+When \(x=0\),
+
+\[
+0=a\sin\theta
+\]
+
+\[
+\theta=0
+\]
+
+When \(x=a\),
+
+\[
+a=a\sin\theta
+\]
+
+\[
+\theta=\frac{\pi}{2}
+\]
+
+{Step 4: Substitute and Integrate}
+
+Substituting all values into the area formula:
+
+\[
+A=4\int_0^{\pi/2}
+(a\cos\theta)(a\cos\theta)\,d\theta
+\]
+
+Simplifying,
+
+\[
+A=4a^2\int_0^{\pi/2}
+\cos^2\theta\,d\theta
+\]
+
+Using the trigonometric identity:
+
+\[
+\cos^2\theta=
+\frac{1+\cos2\theta}{2}
+\]
+
+Therefore,
+
+\[
+A=4a^2\int_0^{\pi/2}
+\frac{1+\cos2\theta}{2}\,d\theta
+\]
+
+\[
+A=2a^2\int_0^{\pi/2}
+(1+\cos2\theta)\,d\theta
+\]
+
+Integrating,
+
+\[
+A=2a^2
+\left[
+\theta+\frac{\sin2\theta}{2}
+\right]_0^{\pi/2}
+\]
+
+{Step 5: Apply Limits}
+
+Putting the upper limit:
+
+\[
+=2a^2
+\left[
+\frac{\pi}{2}
++\frac{\sin\pi}{2}
+\right]
+\]
+
+Since,
+
+\[
+\sin\pi=0
+\]
+
+Therefore,
+
+\[
+=2a^2\left(\frac{\pi}{2}\right)
+\]
+
+Putting the lower limit:
+
+\[
+=2a^2\left[0+\frac{\sin0}{2}\right]
+\]
+
+\[
+=0
+\]
+
+Hence,
+
+\[
+A=2a^2\left(\frac{\pi}{2}\right)-0
+\]
+
+\[
+\boxed{A=\pi a^2}
+\]
+
+%================================================
+% INTERPRETATION
+%================================================
+
+{Interpretation:}
+
+The graph represents a complete circle centered
+at the origin with radius \(a\).
+
+Due to symmetry, the area of the circle is
+four times the area of the first quadrant.
+
+Therefore, the total area of the circle is:
+
+\[
+\boxed{\text{Area}=\pi a^2}
+\]
+
+
+
+%================================================
+% PROBLEM 7: AREA OF AN ELLIPSE
+%================================================
+
+\newpage
+\textbf{Problem 7:} Area of an Ellipse, Find the total area of the ellipse using integration.
+
+{Given:}
+
+\[
+\frac{x^2}{a^2}+\frac{y^2}{b^2}=1
+\]
+
+Here, \(a\) and \(b\) are the semi-axes along
+the \(x\)-axis and \(y\)-axis, respectively.
+
+%================================================
+% GRAPH VISUALIZATION
+%================================================
+
+{Graphical Representation:}
+
+The following graph represents an ellipse centered
+at the origin \((0,0)\), with horizontal semi-axis
+\(a\) and vertical semi-axis \(b\).
+
+Due to symmetry, the total area is four times
+the area of the first quadrant.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm,
+    height=9cm,
+    axis lines=middle,
+    axis line style={black, thick, -Stealth},
+    xmin=-4,
+    xmax=4,
+    ymin=-3.5,
+    ymax=3.5,
+    xlabel={$x$},
+    ylabel={$y$},
+    xlabel style={
+        at={(axis description cs:1,0)},
+        anchor=west
+    },
+    ylabel style={
+        at={(axis description cs:0,1)},
+        anchor=south
+    },
+    xtick={-3,-2,-1,0,1,2,3},
+    ytick={-2,-1,0,1,2},
+    tick label style={font=\small},
+    grid=major,
+    grid style={gray!20, very thin},
+    samples=300,
+    enlargelimits=false,
+    clip=false,
+    axis equal image,
+    axis background/.style={fill=white}
+]
+
+% First quadrant hatched area
+\addplot[
+    draw=black,
+    pattern=north east lines,
+    pattern color=blue!65,
+    domain=0:90,
+    samples=150,
+    thick
+] ({3*cos(x)},{2*sin(x)}) \closedcycle;
+
+% Complete ellipse
+\addplot[
+    black,
+    very thick,
+    domain=0:360,
+    samples=300
+] ({3*cos(x)},{2*sin(x)});
+
+% Horizontal semi-axis
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {(0,0)(3,0)};
+
+% Vertical semi-axis
+\addplot[
+    black,
+    dashed,
+    thick
+] coordinates {(0,0)(0,2)};
+
+% Endpoint markers
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2.2pt,
+    black
+] coordinates {
+    (0,0)
+    (3,0)
+    (0,2)
+    (-3,0)
+    (0,-2)
+};
+
+% Semi-axis labels
+\node[
+    font=\small\bfseries,
+    below
+] at (axis cs:1.5,0) {$a$};
+
+\node[
+    font=\small\bfseries,
+    left
+] at (axis cs:0,1) {$b$};
+
+% Ellipse equation
+\node[
+    font=\small\bfseries,
+    fill=white,
+    inner sep=3pt
+] at (axis cs:1.65,2.35)
+{$\displaystyle
+\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$};
+
+% First quadrant label
+\node[
+    font=\small\bfseries,
+    fill=white,
+    inner sep=3pt
+] at (axis cs:1.1,0.9) {First Quadrant};
+
+% Center label
+\node[
+    font=\small,
+    below left
+] at (axis cs:0,0) {$(0,0)$};
+
+% Endpoint labels
+\node[
+    font=\small,
+    below right
+] at (axis cs:3,0) {$(a,0)$};
+
+\node[
+    font=\small,
+    above left
+] at (axis cs:0,2) {$(0,b)$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+
+%================================================
+% MATHEMATICAL SOLUTION
+%================================================
+
+{Step 1: Express \(y\) in Terms of \(x\)}
+
+The equation of the ellipse is:
+
+\[
+\frac{x^2}{a^2}+\frac{y^2}{b^2}=1
+\]
+
+Rearranging,
+
+\[
+\frac{y^2}{b^2}
+=1-\frac{x^2}{a^2}
+\]
+
+Multiplying both sides by \(b^2\):
+
+\[
+y^2=b^2\left(1-\frac{x^2}{a^2}\right)
+\]
+
+Taking the positive square root for the upper half:
+
+\[
+y=b\sqrt{1-\frac{x^2}{a^2}}
+\]
+
+{Step 2: Apply Formula}
+
+The area under a curve is given by:
+
+\[
+A=\int_a^b f(x)\,dx
+\]
+
+Due to symmetry, all four quadrants
+have equal areas.
+
+Therefore,
+
+\[
+A=4\times\text{First Quadrant Area}
+\]
+
+\[
+A=4\int_0^a
+b\sqrt{1-\frac{x^2}{a^2}}\,dx
+\]
+
+{Step 3: Trigonometric Substitution}
+
+Let,
+
+\[
+x=a\sin\theta
+\]
+
+Differentiating both sides:
+
+\[
+dx=a\cos\theta\,d\theta
+\]
+
+Limits:
+
+When \(x=0\),
+
+\[
+0=a\sin\theta
+\]
+
+\[
+\theta=0
+\]
+
+When \(x=a\),
+
+\[
+a=a\sin\theta
+\]
+
+\[
+\theta=\frac{\pi}{2}
+\]
+
+Therefore,
+
+\[
+0\leq\theta\leq\frac{\pi}{2}
+\]
+
+Now,
+
+\[
+\sqrt{1-\frac{x^2}{a^2}}
+\]
+
+Substituting \(x=a\sin\theta\):
+
+\[
+=\sqrt{1-\frac{a^2\sin^2\theta}{a^2}}
+\]
+
+\[
+=\sqrt{1-\sin^2\theta}
+\]
+
+Using the identity:
+
+\[
+1-\sin^2\theta=\cos^2\theta
+\]
+
+Therefore,
+
+\[
+=\cos\theta
+\]
+
+{Step 4: Substitute and Integrate}
+
+Substituting all values into the area formula:
+
+\[
+A=4\int_0^{\pi/2}
+b(\cos\theta)(a\cos\theta)\,d\theta
+\]
+
+Simplifying,
+
+\[
+A=4ab\int_0^{\pi/2}
+\cos^2\theta\,d\theta
+\]
+
+Using the trigonometric identity:
+
+\[
+\cos^2\theta=
+\frac{1+\cos2\theta}{2}
+\]
+
+Therefore,
+
+\[
+A=4ab\int_0^{\pi/2}
+\frac{1+\cos2\theta}{2}\,d\theta
+\]
+
+\[
+A=4ab\int_0^{\pi/2}
+\left(\frac12+\frac{\cos2\theta}{2}\right)d\theta
+\]
+
+Integrating,
+
+\[
+A=4ab
+\left[
+\frac{\theta}{2}
++\frac{\sin2\theta}{4}
+\right]_0^{\pi/2}
+\]
+
+{Step 5: Apply Limits}
+
+Putting the upper limit:
+
+\[
+=4ab\left[
+\frac{\pi}{4}+\frac{\sin\pi}{4}
+\right]
+\]
+
+Since,
+
+\[
+\sin\pi=0
+\]
+
+Therefore,
+
+\[
+=4ab\left(\frac{\pi}{4}\right)
+\]
+
+Putting the lower limit:
+
+\[
+=4ab\left[
+0+\frac{\sin0}{4}
+\right]
+\]
+
+\[
+=0
+\]
+
+Hence,
+
+\[
+A=4ab\left(\frac{\pi}{4}\right)-0
+\]
+
+\[
+\boxed{A=\pi ab}
+\]
+
+%================================================
+% INTERPRETATION
+%================================================
+
+{Interpretation:}
+
+The graph represents an ellipse centered at the
+origin, with horizontal semi-axis \(a\) and
+vertical semi-axis \(b\).
+
+Due to symmetry, the total area is four times
+the area of the first quadrant.
+
+Therefore, the total area of the ellipse is:
+
+\[
+\boxed{\text{Area}=\pi ab}
+\]
+

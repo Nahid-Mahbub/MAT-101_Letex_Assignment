@@ -1,0 +1,506 @@
+
+%================================================
+% SECTION 01: FUNCTIONS AND DOMAIN & RANGE
+%================================================
+
+\begin{center}
+    {\LARGE\bfseries Section 01}\\[4pt]
+    {\Large\bfseries Functions and Domain \& Range}\\[4pt]
+    
+\end{center}
+
+\vspace{-4pt}
+\hrule
+\vspace{8pt}
+
+%================================================
+% PART 1: INTRODUCTION TO FUNCTIONS
+%================================================
+
+\section{Introduction to Functions}
+
+\subsection{Definition of a Function}
+
+A \textbf{function} $f$ from a set $A$ to a set $B$,
+written $f:A\to B$, is a rule that assigns to every
+element $x\in A$ exactly one element $f(x)\in B$.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item $A$ is the \textbf{Domain} of $f$.
+    \item $B$ is the \textbf{Codomain}.
+    \item The \textbf{Range} (or Image) is
+    \[
+    f(A)=\{f(x):x\in A\}\subseteq B.
+    \]
+\end{itemize}
+
+\textbf{Types of Functions}
+
+Functions can be classified according to how their
+domain elements are mapped to codomain elements.
+
+\medskip
+\textbf{One-to-One Function (Injective)}
+
+A function $f:A\to B$ is called \textbf{injective} if
+distinct inputs always produce distinct outputs.
+
+Mathematically,
+\[
+f(x_1)=f(x_2)\Longrightarrow x_1=x_2.
+\]
+
+Equivalently,
+\[
+x_1\neq x_2\Longrightarrow f(x_1)\neq f(x_2).
+\]
+
+Every element of $B$ has at most one preimage.
+
+\medskip
+\textbf{Many-to-One Function}
+
+A function is called \textbf{many-to-one} if two or more
+distinct elements of the domain have the same output.
+
+Mathematically, there exist $x_1,x_2\in A$ such that
+\[
+x_1\neq x_2,\qquad f(x_1)=f(x_2).
+\]
+
+For example,
+\[
+f(x)=x^2,\qquad f(2)=f(-2)=4.
+\]
+
+Therefore, $f(x)=x^2$ is many-to-one over $\mathbb{R}$.
+
+\medskip
+\textbf{Onto Function (Surjective)}
+
+A function $f:A\to B$ is called \textbf{surjective} if every
+element of the codomain is attained by at least one
+element of the domain.
+
+Mathematically,
+\[
+\forall y\in B\;\exists x\in A:f(x)=y.
+\]
+
+That is,
+\[
+f(A)=B.
+\]
+
+Every element of $B$ has at least one preimage.
+
+\medskip
+\textbf{Into Function}
+
+A function $f:A\to B$ is called an \textbf{into function}
+if at least one element of the codomain is not an output
+of the function.
+
+In other words,
+\[
+f(A)\subsetneq B.
+\]
+
+Thus, the range is a proper subset of the codomain,
+and the function is not surjective.
+
+\medskip
+\textbf{Bijective Function (One-to-One and Onto)}
+
+A function $f:A\to B$ is called \textbf{bijective} if it is
+both injective and surjective.
+
+Therefore, every element of $B$ has exactly one preimage.
+
+For a bijective function, the inverse function exists:
+\[
+f^{-1}:B\to A.
+\]
+
+\begin{figure}[htbp]
+\centering
+
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\scriptsize}]
+
+% (a) Injective only
+\begin{scope}
+    \draw[thick] (0,0) ellipse (0.55 and 1.55);
+    \draw[thick] (2.6,0) ellipse (0.55 and 1.55);
+
+    \foreach \y in {1.0,0,-1.0}
+        \fill (0,\y) circle (1.8pt);
+
+    \foreach \y in {1.2,0.4,-0.4,-1.2}
+        \fill (2.6,\y) circle (1.8pt);
+
+    \draw[-{Latex}] (0.55,1.0)--(2.05,1.2);
+    \draw[-{Latex}] (0.55,0)--(2.05,0.4);
+    \draw[-{Latex}] (0.55,-1.0)--(2.05,-0.4);
+
+    \node at (1.3,-2.15) {(a) Injective, not surjective};
+\end{scope}
+
+% (b) Surjective only
+\begin{scope}[xshift=4.6cm]
+    \draw[thick] (0,0) ellipse (0.55 and 1.55);
+    \draw[thick] (2.6,0) ellipse (0.55 and 1.55);
+
+    \foreach \y in {1.2,0.4,-0.4,-1.2}
+        \fill (0,\y) circle (1.8pt);
+
+    \foreach \y in {1.0,0,-1.0}
+        \fill (2.6,\y) circle (1.8pt);
+
+    \draw[-{Latex}] (0.55,1.2)--(2.05,1.0);
+    \draw[-{Latex}] (0.55,0.4)--(2.05,1.0);
+    \draw[-{Latex}] (0.55,-0.4)--(2.05,0);
+    \draw[-{Latex}] (0.55,-1.2)--(2.05,-1.0);
+
+    \node at (1.3,-2.15) {(b) Surjective, not injective};
+\end{scope}
+
+% (c) Bijective
+\begin{scope}[xshift=9.2cm]
+    \draw[thick] (0,0) ellipse (0.55 and 1.55);
+    \draw[thick] (2.6,0) ellipse (0.55 and 1.55);
+
+    \foreach \y in {1.0,0,-1.0}
+        \fill (0,\y) circle (1.8pt);
+
+    \foreach \y in {1.0,0,-1.0}
+        \fill (2.6,\y) circle (1.8pt);
+
+    \draw[-{Latex}] (0.55,1.0)--(2.05,1.0);
+    \draw[-{Latex}] (0.55,0)--(2.05,0);
+    \draw[-{Latex}] (0.55,-1.0)--(2.05,-1.0);
+
+    \node at (1.3,-2.15) {(c) Bijective};
+\end{scope}
+
+\end{tikzpicture}
+
+\caption{Mapping diagrams showing injective, surjective
+and bijective functions.}
+\end{figure}
+
+\newpage
+%================================================
+% PART 2: DOMAIN AND RANGE
+%================================================
+
+\subsection{Domain and Range of Functions}
+
+\textbf{Domain of a Function}
+
+The \textbf{domain} of a function is the set of all
+possible input values for which the function is defined.
+
+The natural domain is the largest subset of $\mathbb{R}$
+on which the given formula produces a real number.
+
+\textbf{Important Rules for Finding Domain}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=4pt]
+
+    \item \textbf{Polynomial Functions:}
+
+    The domain of every polynomial function is
+    \[
+    D_f=\mathbb{R}.
+    \]
+
+    \item \textbf{Rational Functions:}
+
+    The denominator must not be zero.
+    \[
+    \text{Denominator}\neq 0.
+    \]
+
+    \item \textbf{Square Root Functions:}
+
+    The expression inside an even root must be
+    non-negative.
+    \[
+    \text{Radicand}\geq 0.
+    \]
+
+    \item \textbf{Logarithmic Functions:}
+
+    The argument of a logarithm must be positive.
+    \[
+    \text{Argument}>0.
+    \]
+
+\end{enumerate}
+
+\textbf{Range of a Function}
+
+The \textbf{range} of a function is the set of all
+possible output values produced by the function.
+
+Mathematically,
+\[
+R_f=\{f(x):x\in D_f\}.
+\]
+
+The range is always a subset of the codomain:
+\[
+R_f\subseteq B.
+\]
+
+\textbf{Domain and Range of Standard Functions}
+
+Throughout this subsection, the codomain is taken as
+$\mathbb{R}$ unless stated otherwise.
+
+{Domain and Range Comparison Table}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\small
+
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+\textbf{Function} &
+\textbf{Domain} &
+\textbf{Range} &
+\textbf{Injective?} &
+\textbf{Surjective?} &
+\textbf{Bijective?}\\
+\midrule
+
+$f(x)=x$
+& $\mathbb{R}$
+& $\mathbb{R}$
+& Yes & Yes & \textbf{Yes}\\
+
+$f(x)=x^2$
+& $\mathbb{R}$
+& $[0,\infty)$
+& No & No & \textbf{No}\\
+
+$f(x)=x^3$
+& $\mathbb{R}$
+& $\mathbb{R}$
+& Yes & Yes & \textbf{Yes}\\
+
+$f(x)=\dfrac{1}{x}$
+& $\mathbb{R}\setminus\{0\}$
+& $\mathbb{R}\setminus\{0\}$
+& Yes & Yes & \textbf{Yes}\\
+
+$f(x)=\sqrt{x}$
+& $[0,\infty)$
+& $[0,\infty)$
+& Yes & No & \textbf{No}\\
+
+$f(x)=\ln x$
+& $(0,\infty)$
+& $\mathbb{R}$
+& Yes & Yes & \textbf{Yes}\\
+
+$f(x)=e^x$
+& $\mathbb{R}$
+& $(0,\infty)$
+& Yes & No & \textbf{No}\\
+
+\bottomrule
+\end{tabular}
+}
+
+\caption{Domain, range and classification of seven standard
+functions. Surjectivity is judged against codomain
+$\mathbb{R}$, except for $1/x$, whose codomain is
+$\mathbb{R}\setminus\{0\}$.}
+\end{table}
+
+\textbf{}{Graphical Representation of Standard Functions}
+
+Graphs help us understand the behavior, domain and
+range of different functions.
+
+{Graph of $f(x)=x^2$}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.75\textwidth,
+    height=5cm,
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$y$},
+    xmin=-3, xmax=3,
+    ymin=-1, ymax=9,
+    grid=major,
+    samples=100,
+    domain=-3:3
+]
+\addplot[blue,thick] {x^2};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+The graph is a parabola. Its domain is $\mathbb{R}$
+and its range is $[0,\infty)$.
+
+{Graph of $f(x)=x^3$}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.75\textwidth,
+    height=5cm,
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$y$},
+    xmin=-2.5, xmax=2.5,
+    ymin=-8, ymax=8,
+    grid=major,
+    samples=100,
+    domain=-2:2
+]
+\addplot[red,thick] {x^3};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+The cubic function is strictly increasing. Its domain
+and range are both $\mathbb{R}$.
+
+\newpage
+\textbf{\large Examples: Domain and Range}
+
+\textbf{Example 1:} Polynomial Function
+
+Find the domain and range of
+\[
+f(x)=x^2-4.
+\]
+
+{Domain:}
+
+A polynomial function is defined for all real numbers.
+\[
+\boxed{D_f=(-\infty,\infty)}
+\]
+
+{Range:}
+
+Since
+\[
+x^2\geq 0,
+\]
+we have
+\[
+x^2-4\geq -4.
+\]
+
+The minimum value occurs at $x=0$:
+\[
+f(0)=0^2-4=-4.
+\]
+
+Therefore,
+\[
+\boxed{R_f=[-4,\infty)}
+\]
+
+\vspace{0.5cm}
+
+\textbf{Example 2:} Rational Function
+
+Find the domain and range of
+\[
+f(x)=\frac{1}{x-2}.
+\]
+
+{Domain:}
+
+The denominator cannot be zero.
+\[
+x-2\neq 0
+\]
+\[
+x\neq 2.
+\]
+
+Therefore,
+\[
+\boxed{D_f=\mathbb{R}\setminus\{2\}}
+\]
+
+{Range:}
+
+Let
+\[
+y=\frac{1}{x-2}.
+\]
+
+Rearranging,
+\[
+y(x-2)=1
+\]
+\[
+x=2+\frac{1}{y}.
+\]
+
+Since division by zero is undefined,
+\[
+y\neq 0.
+\]
+
+Therefore,
+\[
+\boxed{R_f=\mathbb{R}\setminus\{0\}}
+\]
+
+\vspace{0.5cm}
+
+\textbf{Example 3:} Square Root Function
+
+Find the domain and range of
+\[
+f(x)=\sqrt{x-3}.
+\]
+
+{Domain:}
+
+The expression inside the square root must be
+non-negative.
+\[
+x-3\geq 0
+\]
+\[
+x\geq 3.
+\]
+
+Therefore,
+\[
+\boxed{D_f=[3,\infty)}
+\]
+
+{Range:}
+
+A square root always produces a non-negative value.
+\[
+f(x)=\sqrt{x-3}\geq 0.
+\]
+
+The minimum value is $0$ when $x=3$.
+
+Therefore,
+\[
+\boxed{R_f=[0,\infty)}
+\]
+
+
+%================================================
+% END OF SECTION 01
+%================================================

@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+
+%================================================
+%                 PACKAGES
+%================================================
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{setspace}
+\usepackage{fontspec}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{eso-pic}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{arrows.meta, patterns}
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+
+%================================================
+%              DOCUMENT SETTINGS
+%================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+%================================================
+%              HEADER AND FOOTER
+%================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\lhead{\small Nahid Mahbub}
+\rhead{\small ID: 0242310005101632}
+
+\rfoot{\small Page \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%================================================
+%              THEOREM ENVIRONMENTS
+%================================================
+
+\theoremstyle{definition}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+
+\theoremstyle{plain}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+
+%================================================
+%                 DOCUMENT START
+%================================================
+
+\begin{document}
+
+%================================================
+%                 TITLE PAGE
+%================================================
+
+\begin{titlepage}
+    \thispagestyle{empty}
+
+    \AddToShipoutPictureBG*{%
+        \AtPageLowerLeft{%
+            \includegraphics[
+                width=\paperwidth,
+                height=\paperheight
+            ]{DIU_Cover_Page.jpg}%
+        }%
+    }
+
+    \null
+\end{titlepage}
+
+%================================================
+%                 TABLE OF CONTENTS
+%================================================
+
+\pagenumbering{roman}
+
+\tableofcontents
+
+\newpage
+
+\pagenumbering{arabic}
+
+%================================================
+%                 ASSIGNMENT SECTIONS
+%================================================
+\newpage
+% Section Prompt
+\input{Prompt.tex}
+
+\newpage
+% Section 01: Functions
+\input{Section_01}
+
+\newpage
+% Section 02: Add your next section here
+\input{Section_02}
+
+\newpage
+% Section 03: Add your next section here
+\input{Section_03}
+
+\newpage
+% Section 04: Add your next section here
+\input{Section_04}
+
+\newpage
+% Section 05: Add your next section here
+\input{Section_05}
+
+\newpage
+% Section 06: Add your next section here
+\input{Section_06}
+
+\newpage
+% Section 06: Add your next section here
+\input{Section_07}
+
+\newpage
+% Section 06: Add your next section here
+\input{Section_08}
+
+\newpage
+% Section 06: Add your next section here
+\input{}
+
+%================================================
+%                 END DOCUMENT
+%================================================
+
+\end{document}

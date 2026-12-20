@@ -1,0 +1,604 @@
+
+% =====================================================
+% SECTION 08: VECTOR CALCULUS
+% =====================================================
+
+\begin{center}
+    {\LARGE\bfseries Section 08}\\[4pt]
+    {\Large\bfseries Vector Calculus}\\[4pt]
+    {\large Gradient, Divergence, Curl and Laplacian}
+\end{center}
+
+\vspace{-4pt}
+\hrule
+\vspace{8pt}
+
+\section{Vector Calculus}
+
+Vector Calculus is a branch of mathematics that deals
+with scalar and vector fields using differentiation.
+
+The four important operations of vector calculus are:
+
+\begin{enumerate}[noitemsep]
+    \item Gradient ($\nabla\phi$)
+    \item Divergence ($\nabla\cdot\vec{F}$)
+    \item Curl ($\nabla\times\vec{F}$)
+    \item Laplacian ($\nabla^2\phi$)
+\end{enumerate}
+
+% =====================================================
+\subsection{\texorpdfstring{Gradient ($\nabla\phi$)}{Gradient}}
+
+The gradient is an operation performed on a scalar
+function. It gives a vector that indicates the direction
+of the maximum rate of increase of the scalar field.
+
+\textbf{General Formula:}
+
+\[
+\boxed{
+\nabla\phi =
+\frac{\partial\phi}{\partial x}\hat{i}
++\frac{\partial\phi}{\partial y}\hat{j}
++\frac{\partial\phi}{\partial z}\hat{k}
+}
+\]
+
+\textbf{Important Points:}
+
+\begin{itemize}[noitemsep]
+    \item Gradient operates on a scalar field.
+    \item The result of gradient is a vector.
+    \item It represents the direction of maximum increase.
+    \item It uses first-order partial derivatives.
+\end{itemize}
+
+\medskip
+\textbf{\large Example 1: Gradient}
+
+Find the gradient of the scalar field:
+
+\[
+\phi(x,y,z)=x^2y+y^2z+z^3
+\]
+
+Also evaluate it at the point $P(1,-1,2)$.
+
+\textbf{Solution:}
+
+The gradient formula is:
+
+\[
+\nabla\phi =
+\frac{\partial\phi}{\partial x}\hat{i}
++\frac{\partial\phi}{\partial y}\hat{j}
++\frac{\partial\phi}{\partial z}\hat{k}
+\]
+
+Calculating the partial derivatives:
+
+\[
+\frac{\partial\phi}{\partial x}=2xy
+\]
+
+\[
+\frac{\partial\phi}{\partial y}=x^2+2yz
+\]
+
+\[
+\frac{\partial\phi}{\partial z}=y^2+3z^2
+\]
+
+Therefore,
+
+\[
+\boxed{
+\nabla\phi =
+2xy\hat{i}
++(x^2+2yz)\hat{j}
++(y^2+3z^2)\hat{k}
+}
+\]
+
+Now, evaluating at $P(1,-1,2)$:
+
+\[
+\begin{aligned}
+\nabla\phi(1,-1,2)
+={}&2(1)(-1)\hat{i}\\
+&+[1^2+2(-1)(2)]\hat{j}\\
+&+[(-1)^2+3(2)^2]\hat{k}
+\end{aligned}
+\]
+
+\[
+=-2\hat{i}-3\hat{j}+13\hat{k}
+\]
+
+\[
+\boxed{
+\nabla\phi(1,-1,2)
+=-2\hat{i}-3\hat{j}+13\hat{k}
+}
+\]
+
+% =====================================================
+\newpage
+\subsection{\texorpdfstring{Divergence ($\nabla\cdot\vec{F}$)}{Divergence}}
+
+Divergence is an operation performed on a vector field.
+It measures the net outward flow of a vector field
+from a point.
+
+For a vector field:
+
+\[
+\vec{F}=F_1\hat{i}+F_2\hat{j}+F_3\hat{k}
+\]
+
+\textbf{General Formula:}
+
+\[
+\boxed{
+\nabla\cdot\vec{F}
+=
+\frac{\partial F_1}{\partial x}
++\frac{\partial F_2}{\partial y}
++\frac{\partial F_3}{\partial z}
+}
+\]
+
+\textbf{Important Points:}
+
+\begin{itemize}[noitemsep]
+    \item Divergence operates on a vector field.
+    \item The result of divergence is a scalar.
+    \item It measures the net outward flow.
+    \item Positive divergence indicates a source.
+    \item Negative divergence indicates a sink.
+\end{itemize}
+
+\medskip
+\textbf{\large Example 2: Divergence}
+
+Find the divergence of the vector field:
+
+\[
+\vec{F}
+=3x^2y\hat{i}
++2yz^2\hat{j}
++(x^2z+4z)\hat{k}
+\]
+
+Evaluate it at $P(1,-1,2)$.
+
+\textbf{Solution:}
+
+Comparing with:
+
+\[
+\vec{F}=F_1\hat{i}+F_2\hat{j}+F_3\hat{k}
+\]
+
+We get:
+
+\[
+F_1=3x^2y
+\]
+
+\[
+F_2=2yz^2
+\]
+
+\[
+F_3=x^2z+4z
+\]
+
+Using the divergence formula:
+
+\[
+\nabla\cdot\vec{F}
+=
+\frac{\partial F_1}{\partial x}
++\frac{\partial F_2}{\partial y}
++\frac{\partial F_3}{\partial z}
+\]
+
+Calculating the partial derivatives:
+
+\[
+\frac{\partial F_1}{\partial x}=6xy
+\]
+
+\[
+\frac{\partial F_2}{\partial y}=2z^2
+\]
+
+\[
+\frac{\partial F_3}{\partial z}=x^2+4
+\]
+
+Therefore,
+
+\[
+\boxed{
+\nabla\cdot\vec{F}
+=6xy+2z^2+x^2+4
+}
+\]
+
+Now, evaluating at $P(1,-1,2)$:
+
+\[
+\begin{aligned}
+\nabla\cdot\vec{F}(1,-1,2)
+&=6(1)(-1)+2(2)^2+(1)^2+4\\
+&=-6+8+1+4\\
+&=7
+\end{aligned}
+\]
+
+\[
+\boxed{
+\nabla\cdot\vec{F}(1,-1,2)=7
+}
+\]
+
+% =====================================================
+\newpage
+\subsection{\texorpdfstring{Curl ($\nabla\times\vec{F}$)}{Curl}}
+
+Curl is an operation performed on a vector field.
+It measures the rotational tendency of a vector field
+at a particular point.
+
+For a vector field:
+
+\[
+\vec{F}=F_1\hat{i}+F_2\hat{j}+F_3\hat{k}
+\]
+
+\textbf{General Formula:}
+
+\[
+\boxed{
+\nabla\times\vec{F}
+=
+\begin{vmatrix}
+\hat{i}&\hat{j}&\hat{k}\\
+\frac{\partial}{\partial x}&
+\frac{\partial}{\partial y}&
+\frac{\partial}{\partial z}\\
+F_1&F_2&F_3
+\end{vmatrix}
+}
+\]
+
+Expanding the determinant:
+
+\[
+\begin{aligned}
+\nabla\times\vec{F}
+={}&\hat{i}
+\left(
+\frac{\partial F_3}{\partial y}
+-\frac{\partial F_2}{\partial z}
+\right)\\
+&-\hat{j}
+\left(
+\frac{\partial F_3}{\partial x}
+-\frac{\partial F_1}{\partial z}
+\right)\\
+&+\hat{k}
+\left(
+\frac{\partial F_2}{\partial x}
+-\frac{\partial F_1}{\partial y}
+\right)
+\end{aligned}
+\]
+
+\textbf{Important Points:}
+
+\begin{itemize}[noitemsep]
+    \item Curl operates on a vector field.
+    \item The result of curl is a vector.
+    \item It measures the rotational tendency.
+    \item Zero curl means the field is irrotational.
+\end{itemize}
+
+\medskip
+\textbf{\large Example 3: Curl}
+
+Find the curl of the vector field:
+
+\[
+\vec{F}
+=3x^2y\hat{i}
++2yz^2\hat{j}
++(x^2z+4z)\hat{k}
+\]
+
+Evaluate it at $P(1,-1,2)$.
+
+\textbf{Solution:}
+
+Using the curl formula:
+
+\[
+\nabla\times\vec{F}
+=
+\begin{vmatrix}
+\hat{i}&\hat{j}&\hat{k}\\
+\partial_x&\partial_y&\partial_z\\
+3x^2y&2yz^2&x^2z+4z
+\end{vmatrix}
+\]
+
+Expanding the determinant:
+
+\[
+\begin{aligned}
+\nabla\times\vec{F}
+={}&\hat{i}
+\left[
+\frac{\partial}{\partial y}(x^2z+4z)
+-\frac{\partial}{\partial z}(2yz^2)
+\right]\\
+&-\hat{j}
+\left[
+\frac{\partial}{\partial x}(x^2z+4z)
+-\frac{\partial}{\partial z}(3x^2y)
+\right]\\
+&+\hat{k}
+\left[
+\frac{\partial}{\partial x}(2yz^2)
+-\frac{\partial}{\partial y}(3x^2y)
+\right]
+\end{aligned}
+\]
+
+Calculating the derivatives:
+
+\[
+\frac{\partial F_3}{\partial y}=0,
+\qquad
+\frac{\partial F_2}{\partial z}=4yz
+\]
+
+\[
+\frac{\partial F_3}{\partial x}=2xz,
+\qquad
+\frac{\partial F_1}{\partial z}=0
+\]
+
+\[
+\frac{\partial F_2}{\partial x}=0,
+\qquad
+\frac{\partial F_1}{\partial y}=3x^2
+\]
+
+Substituting:
+
+\[
+\begin{aligned}
+\nabla\times\vec{F}
+&=(0-4yz)\hat{i}\\
+&\quad -(2xz-0)\hat{j}\\
+&\quad +(0-3x^2)\hat{k}
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\boxed{
+\nabla\times\vec{F}
+=-4yz\hat{i}-2xz\hat{j}-3x^2\hat{k}
+}
+\]
+
+Now, evaluating at $P(1,-1,2)$:
+
+\[
+\begin{aligned}
+\nabla\times\vec{F}(1,-1,2)
+={}&-4(-1)(2)\hat{i}\\
+&-2(1)(2)\hat{j}\\
+&-3(1)^2\hat{k}
+\end{aligned}
+\]
+
+\[
+\boxed{
+\nabla\times\vec{F}(1,-1,2)
+=8\hat{i}-4\hat{j}-3\hat{k}
+}
+\]
+
+% =====================================================
+\newpage
+\subsection{\texorpdfstring{Laplacian ($\nabla^2\phi$)}{Laplacian}}
+
+The Laplacian is a second-order differential operator.
+It is obtained by taking the divergence of the gradient
+of a scalar field.
+
+\textbf{General Formula:}
+
+\[
+\boxed{
+\nabla^2\phi
+=
+\frac{\partial^2\phi}{\partial x^2}
++\frac{\partial^2\phi}{\partial y^2}
++\frac{\partial^2\phi}{\partial z^2}
+}
+\]
+
+\textbf{Important Points:}
+
+\begin{itemize}[noitemsep]
+    \item Laplacian operates on a scalar field.
+    \item The result of Laplacian is a scalar.
+    \item It uses second-order partial derivatives.
+    \item It is the divergence of the gradient.
+\end{itemize}
+
+\medskip
+\textbf{\large Example 4: Laplacian}
+
+Find the Laplacian of the scalar field:
+
+\[
+\phi(x,y,z)=x^2y+y^2z+z^3
+\]
+
+Also evaluate it at $P(1,-1,2)$.
+
+\textbf{Solution:}
+
+Using the Laplacian formula:
+
+\[
+\nabla^2\phi=
+\frac{\partial^2\phi}{\partial x^2}
++\frac{\partial^2\phi}{\partial y^2}
++\frac{\partial^2\phi}{\partial z^2}
+\]
+
+First, calculate the first-order derivatives:
+
+\[
+\frac{\partial\phi}{\partial x}=2xy
+\]
+
+\[
+\frac{\partial\phi}{\partial y}=x^2+2yz
+\]
+
+\[
+\frac{\partial\phi}{\partial z}=y^2+3z^2
+\]
+
+Now, calculate the second-order derivatives:
+
+\[
+\frac{\partial^2\phi}{\partial x^2}
+=\frac{\partial}{\partial x}(2xy)=2y
+\]
+
+\[
+\frac{\partial^2\phi}{\partial y^2}
+=\frac{\partial}{\partial y}(x^2+2yz)=2z
+\]
+
+\[
+\frac{\partial^2\phi}{\partial z^2}
+=\frac{\partial}{\partial z}(y^2+3z^2)=6z
+\]
+
+Adding all the second-order derivatives:
+
+\[
+\nabla^2\phi=2y+2z+6z
+\]
+
+Therefore,
+
+\[
+\boxed{\nabla^2\phi=2y+8z}
+\]
+
+Now, evaluating at $P(1,-1,2)$:
+
+\[
+\begin{aligned}
+\nabla^2\phi(1,-1,2)
+&=2(-1)+8(2)\\
+&=-2+16\\
+&=14
+\end{aligned}
+\]
+
+\[
+\boxed{
+\nabla^2\phi(1,-1,2)=14
+}
+\]
+
+% =====================================================
+\newpage
+\subsection{Summary of Vector Calculus Formulas}
+
+The following table contains all four important
+vector calculus operations.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Operation} & \textbf{Formula} & \textbf{Result}\\
+\hline
+Gradient &
+$\nabla\phi$ &
+Vector\\
+\hline
+Divergence &
+$\nabla\cdot\vec{F}$ &
+Scalar\\
+\hline
+Curl &
+$\nabla\times\vec{F}$ &
+Vector\\
+\hline
+Laplacian &
+$\nabla^2\phi$ &
+Scalar\\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{\large Final Results at $P(1,-1,2)$}
+
+For the given scalar and vector fields:
+
+\[
+\phi=x^2y+y^2z+z^3
+\]
+
+\[
+\vec{F}=3x^2y\hat{i}
++2yz^2\hat{j}
++(x^2z+4z)\hat{k}
+\]
+
+The final answers are:
+
+\[
+\boxed{
+\nabla\phi=-2\hat{i}-3\hat{j}+13\hat{k}
+}
+\]
+
+\[
+\boxed{
+\nabla\cdot\vec{F}=7
+}
+\]
+
+\[
+\boxed{
+\nabla\times\vec{F}
+=8\hat{i}-4\hat{j}-3\hat{k}
+}
+\]
+
+\[
+\boxed{
+\nabla^2\phi=14
+\quad \text{at }P(1,-1,2)
+}
+\]
+
+\vspace{12pt}

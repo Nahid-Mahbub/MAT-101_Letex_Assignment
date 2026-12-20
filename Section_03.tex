@@ -1,0 +1,900 @@
+
+% ============================================================
+% SECTION 03: LIMIT, CONTINUITY AND DIFFERENTIABILITY
+% ============================================================
+
+\begin{center}
+    {\Large \textbf{Section 03}}\\[4pt]
+    {\large \textbf{Limit, Continuity and Differentiability}}
+    \vspace{4pt}
+    \hrule
+\end{center}
+
+% ============================================================
+% 1. LIMIT
+% ============================================================
+
+\section{Limit, Continuity and Differentiability}
+\subsection{Limit}
+
+\textbf{Condition for Existence of a Limit}
+
+A limit exists at $x=a$ if and only if the
+Left-Hand Limit (LHL) and Right-Hand Limit (RHL)
+are equal.
+
+Mathematically,
+
+\[
+\boxed{
+\lim_{x\to a^-}f(x)
+=
+\lim_{x\to a^+}f(x)
+}
+\]
+
+The following conditions determine the existence
+of a limit:
+
+\begin{itemize}[noitemsep]
+    \item If LHL = RHL, the limit exists.
+    \item If LHL $\neq$ RHL, the limit does not exist.
+\end{itemize}
+
+\textbf{Steps to Determine the Existence of a Limit}
+
+\begin{enumerate}[noitemsep]
+    \item Calculate the Left-Hand Limit (LHL).
+    \item Calculate the Right-Hand Limit (RHL).
+    \item Compare the values of LHL and RHL.
+    \item If both values are equal, the limit exists.
+    Otherwise, the limit does not exist.
+\end{enumerate}
+
+\medskip
+
+\textbf{\Large Examples: Limit Exists and Does Not Exist}
+
+\medskip
+\textbf{Example 1:} Limit Exists
+
+Determine whether the following limit exists.
+
+\[
+f(x)=
+\begin{cases}
+x+2, & x<3\\
+2x-1, & x\geq 3
+\end{cases}
+\]
+
+\textbf{Solution:}
+
+{Step 1: Left-Hand Limit (LHL)}
+
+\[
+LHL=\lim_{x\to 3^-}(x+2)
+\]
+
+Substituting $x=3$,
+
+\[
+=3+2
+\]
+
+\[
+\boxed{LHL=5}
+\]
+
+\newpage
+{Step 2: Right-Hand Limit (RHL)}
+
+\[
+RHL=\lim_{x\to 3^+}(2x-1)
+\]
+
+Substituting $x=3$,
+
+\[
+=2(3)-1
+\]
+
+\[
+\boxed{RHL=5}
+\]
+
+{Step 3: Comparing LHL and RHL}
+
+Since,
+
+\[
+LHL=RHL
+\]
+
+\[
+5=5
+\]
+
+Therefore,
+
+\[
+\boxed{
+\lim_{x\to 3}f(x)=5
+}
+\]
+
+{Conclusion: The limit exists.}
+
+\medskip
+\textbf{Example 2:} Limit Does Not Exist
+
+Determine whether the following limit exists.
+
+\[
+f(x)=
+\begin{cases}
+x+1, & x<2\\
+5, & x\geq 2
+\end{cases}
+\]
+
+\textbf{Solution:}
+
+{Step 1: Left-Hand Limit (LHL)}
+
+\[
+LHL=\lim_{x\to 2^-}(x+1)
+\]
+
+Substituting $x=2$,
+
+\[
+=2+1
+\]
+
+\[
+\boxed{LHL=3}
+\]
+
+{Step 2: Right-Hand Limit (RHL)}
+
+\[
+RHL=\lim_{x\to 2^+}5
+\]
+
+\[
+\boxed{RHL=5}
+\]
+
+{Step 3: Comparing LHL and RHL}
+
+Since,
+
+\[
+LHL\neq RHL
+\]
+
+\[
+3\neq 5
+\]
+
+Therefore,
+
+\[
+\boxed{
+\lim_{x\to 2}f(x)
+\text{ does not exist.}
+}
+\]
+
+{Conclusion: The limit does not exist.}
+
+% ============================================================
+% 2. CONTINUITY
+% ============================================================
+
+\subsection{Continuity}
+
+\textbf{Definition of Continuity}
+
+A function is said to be continuous at \(x=a\) if its graph
+has no break, hole, or jump at that point.
+
+Mathematically, a function \(f(x)\) is continuous at
+\(x=a\) if the following three conditions are satisfied:
+
+\begin{enumerate}[noitemsep]
+    \item \(f(a)\) is defined.
+    \item \(\lim_{x\to a}f(x)\) exists.
+    \item \(\lim_{x\to a}f(x)=f(a)\).
+\end{enumerate}
+
+Therefore,
+
+\[
+\boxed{\lim_{x\to a}f(x)=f(a)}
+\]
+
+\textbf{Types of Continuity}
+
+{1. Left-Hand Continuity}
+
+A function is left-hand continuous at \(x=a\) if
+
+\[
+\boxed{\lim_{x\to a^-}f(x)=f(a)}
+\]
+
+{2. Right-Hand Continuity}
+
+A function is right-hand continuous at \(x=a\) if
+
+\[
+\boxed{\lim_{x\to a^+}f(x)=f(a)}
+\]
+
+\textbf{Continuity}
+
+A function is continuous at \(x=a\) if it is both
+left-hand and right-hand continuous there.
+
+\newpage
+
+\textbf{\Large Examples: Continuity}
+
+
+\textbf{\large Example 1:} Check whether the function is continuous
+at \(x=2\).
+
+\[
+f(x)=x^2+2x
+\]
+
+\textbf{Solution:}
+
+Step 1: Find the function value.
+
+\[
+f(2)=2^2+2(2)=8
+\]
+
+Step 2: Find the limit.
+
+\[
+\lim_{x\to 2}(x^2+2x)
+=4+4=8
+\]
+
+Step 3: Compare both values.
+
+\[
+\lim_{x\to 2}f(x)=f(2)
+\]
+
+Therefore,
+
+\[
+\boxed{\text{The function is continuous at }x=2.}
+\]
+
+\medskip
+\textbf{Example 2:} Find the value of \(k\) for continuity.
+
+\[
+f(x)=
+\begin{cases}
+x^2+1, & x\leq 2\\
+kx+1, & x>2
+\end{cases}
+\]
+
+\textbf{Solution:}
+
+For continuity at \(x=2\),
+
+\[
+LHL=RHL=f(2)
+\]
+
+Left-Hand Limit:
+
+\[
+LHL=2^2+1=5
+\]
+
+Right-Hand Limit:
+
+\[
+RHL=2k+1
+\]
+
+Equating both sides,
+
+\[
+5=2k+1
+\]
+
+\[
+2k=4
+\]
+
+\[
+\boxed{k=2}
+\]
+
+\medskip
+\textbf{Example 3:} Check continuity at \(x=1\).
+
+\[
+f(x)=
+\begin{cases}
+2x+1, & x<1\\
+4, & x=1\\
+x^2+2, & x>1
+\end{cases}
+\]
+
+\textbf{Solution:}
+
+Left-Hand Limit:
+
+\[
+LHL=2(1)+1=3
+\]
+
+Right-Hand Limit:
+
+\[
+RHL=1^2+2=3
+\]
+
+Function value:
+
+\[
+f(1)=4
+\]
+
+Although,
+
+\[
+LHL=RHL=3
+\]
+
+But,
+
+\[
+\lim_{x\to 1}f(x)\neq f(1)
+\]
+
+Therefore,
+
+\[
+\boxed{\text{The function is discontinuous at }x=1.}
+\]
+
+\newpage
+
+% ============================================================
+% 3. DIFFERENTIABILITY
+% ============================================================
+
+\subsection{Differentiability}
+
+\textbf{Definition of Differentiability}
+
+Differentiability describes how a function changes with
+respect to its input variable.
+
+The derivative represents the instantaneous rate of change
+or the slope of the tangent line to a curve.
+
+The derivative of \(f(x)\) is written as:
+
+\[
+f'(x), \quad \frac{dy}{dx}, \quad Df(x)
+\]
+
+\textbf{Derivative from First Principle}
+
+The derivative of a function using the First Principle is
+
+\[
+\boxed{
+f'(x)=
+\lim_{h\to 0}
+\frac{f(x+h)-f(x)}{h}
+}
+\]
+
+At a particular point \(x=a\),
+
+\[
+\boxed{
+f'(a)=
+\lim_{h\to 0}
+\frac{f(a+h)-f(a)}{h}
+}
+\]
+
+\textbf{Left-Hand Derivative (LHD)}
+
+The Left-Hand Derivative is the derivative obtained
+when the variable approaches a point from the left.
+
+\[
+\boxed{
+LHD=
+\lim_{h\to 0^-}
+\frac{f(a+h)-f(a)}{h}
+}
+\]
+
+\textbf{Right-Hand Derivative (RHD)}
+
+The Right-Hand Derivative is the derivative obtained
+when the variable approaches a point from the right.
+
+\[
+\boxed{
+RHD=
+\lim_{h\to 0^+}
+\frac{f(a+h)-f(a)}{h}
+}
+\]
+
+\textbf{Condition for Differentiability}
+
+A function is differentiable at \(x=a\) if both
+Left-Hand Derivative and Right-Hand Derivative exist
+and are equal.
+
+\[
+\boxed{LHD=RHD}
+\]
+
+\textbf{Relationship between Continuity and Differentiability}
+
+Differentiability implies continuity, but continuity
+does not necessarily imply differentiability.
+
+\[
+\boxed{
+\text{Differentiability}
+\Rightarrow
+\text{Continuity}
+\Rightarrow
+\text{Existence of Limit}
+}
+\]
+
+
+\newpage
+\textbf{\Large Examples: Differentiability}
+
+\textbf{Example 1:} Find the derivative of \(f(x)=x^2\)
+using First Principle.
+
+\textbf{Solution:}
+
+Using the formula,
+
+\[
+f'(x)=
+\lim_{h\to 0}
+\frac{f(x+h)-f(x)}{h}
+\]
+
+Since,
+
+\[
+f(x+h)=(x+h)^2
+\]
+
+Therefore,
+
+\[
+f'(x)=
+\lim_{h\to 0}
+\frac{(x+h)^2-x^2}{h}
+\]
+
+Expanding,
+
+\[
+=\lim_{h\to 0}
+\frac{x^2+2xh+h^2-x^2}{h}
+\]
+
+\[
+=\lim_{h\to 0}\frac{2xh+h^2}{h}
+\]
+
+\[
+=\lim_{h\to 0}(2x+h)
+\]
+
+Putting \(h=0\),
+
+\[
+\boxed{f'(x)=2x}
+\]
+
+\newpage
+\textbf{Example 2:} Check differentiability of \(f(x)=|x|\)
+at \(x=0\).
+
+\textbf{Solution:}
+
+We know,
+
+\[
+f(x)=
+\begin{cases}
+-x, & x<0\\
+x, & x\geq 0
+\end{cases}
+\]
+
+Left-Hand Derivative:
+
+\[
+LHD=\lim_{h\to 0^-}\frac{|h|-0}{h}
+\]
+
+For \(h<0\), \(|h|=-h\).
+
+\[
+LHD=\lim_{h\to 0^-}\frac{-h}{h}=-1
+\]
+
+Right-Hand Derivative:
+
+\[
+RHD=\lim_{h\to 0^+}\frac{|h|-0}{h}
+\]
+
+For \(h>0\), \(|h|=h\).
+
+\[
+RHD=\lim_{h\to 0^+}\frac{h}{h}=1
+\]
+
+Since,
+
+\[
+LHD\neq RHD
+\]
+
+Therefore,
+
+\[
+\boxed{\text{The function is not differentiable at }x=0.}
+\]
+
+\medskip
+\textbf{Example 3:} Find the value of \(k\) for
+differentiability at \(x=1\).
+
+\[
+f(x)=
+\begin{cases}
+x^2, & x\leq 1\\
+kx+1, & x>1
+\end{cases}
+\]
+
+\textbf{Solution:}
+
+For differentiability, first the function must be continuous.
+
+Continuity condition:
+
+\[
+1= k+1
+\]
+
+\[
+\boxed{k=0}
+\]
+
+Now, check the derivatives.
+
+Left-Hand Derivative:
+
+\[
+LHD=\frac{d}{dx}(x^2)\bigg|_{x=1}=2
+\]
+
+Right-Hand Derivative:
+
+\[
+RHD=\frac{d}{dx}(kx+1)\bigg|_{x=1}=k
+\]
+
+For \(k=0\),
+
+\[
+LHD=2,\qquad RHD=0
+\]
+
+Since,
+
+\[
+LHD\neq RHD
+\]
+
+Therefore, no value of \(k\) makes this function
+differentiable at \(x=1\).
+
+\[
+\boxed{\text{No such value of }k\text{ exists.}}
+\]
+
+% ============================================================
+% 4. COMBINED EXAMPLES (GRAPHS)
+% ============================================================
+
+\newpage
+\textbf{\Large Combined Examples}
+
+\textbf{Example 1:} Jump Discontinuity
+
+Consider the function:
+
+\[
+f(x)=
+\begin{cases}
+x+1, & x\leq 1\\
+x+3, & x>1
+\end{cases}
+\]
+
+At \(x=1\),
+
+\[
+LHL=1+1=2
+\]
+
+\[
+RHL=1+3=4
+\]
+
+Since,
+
+\[
+LHL\neq RHL
+\]
+
+The limit does not exist. Therefore, the function is
+discontinuous and not differentiable at \(x=1\).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm,
+    height=6cm,
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    xmin=-1, xmax=4,
+    ymin=0, ymax=7,
+    grid=major,
+    samples=100,
+    legend pos=north west
+]
+\addplot[blue, thick, domain=-1:1] {x+1};
+\addplot[red, thick, domain=1.01:4] {x+3};
+\addplot[blue, only marks, mark=*, mark size=2pt]
+coordinates {(1,2)};
+\addplot[red, only marks, mark=o, mark size=2.5pt]
+coordinates {(1,4)};
+\legend{$x+1$ for $x\leq1$,$x+3$ for $x>1$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\textbf{Example 2:} Continuous but Not Differentiable
+
+Consider the function:
+
+\[
+f(x)=
+\begin{cases}
+x^2+1, & x\leq 1\\
+3x-1, & x>1
+\end{cases}
+\]
+
+At \(x=1\),
+
+\[
+LHL=1^2+1=2
+\]
+
+\[
+RHL=3(1)-1=2
+\]
+
+Also,
+
+\[
+f(1)=2
+\]
+
+Therefore,
+
+\[
+LHL=RHL=f(1)
+\]
+
+The function is continuous.
+
+Now, check differentiability:
+
+\[
+LHD=2x\big|_{x=1}=2
+\]
+
+\[
+RHD=3
+\]
+
+Since,
+
+\[
+LHD\neq RHD
+\]
+
+The function is not differentiable at \(x=1\).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm,
+    height=6cm,
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    xmin=-2, xmax=4,
+    ymin=0, ymax=8,
+    grid=major,
+    samples=100
+]
+\addplot[blue, thick, domain=-2:1] {x^2+1};
+\addplot[red, thick, domain=1:3.5] {3*x-1};
+\addplot[black, only marks, mark=*, mark size=2pt]
+coordinates {(1,2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\textbf{Example 3:} Jump Discontinuity
+
+Consider the function:
+
+\[
+f(x)=
+\begin{cases}
+2x, & 0\leq x<2\\
+x+3, & 2\leq x\leq4
+\end{cases}
+\]
+
+At \(x=2\),
+
+\[
+LHL=2(2)=4
+\]
+
+\[
+RHL=2+3=5
+\]
+
+Since,
+
+\[
+LHL\neq RHL
+\]
+
+The limit does not exist. Hence, the function is
+discontinuous at \(x=2\).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm,
+    height=6cm,
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    xmin=0, xmax=4.5,
+    ymin=0, ymax=8,
+    grid=major,
+    samples=100
+]
+\addplot[blue, thick, domain=0:1.99] {2*x};
+\addplot[red, thick, domain=2:4] {x+3};
+\addplot[blue, only marks, mark=o, mark size=2.5pt]
+coordinates {(2,4)};
+\addplot[red, only marks, mark=*, mark size=2pt]
+coordinates {(2,5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+
+\textbf{Example 4:} Continuous and Differentiable
+
+Consider the function:
+
+\[
+f(x)=
+\begin{cases}
+2x-3, & x\leq 2\\
+x^2-3, & x>2
+\end{cases}
+\]
+
+At \(x=2\),
+
+\[
+LHL=2(2)-3=1
+\]
+
+\[
+RHL=2^2-3=1
+\]
+
+Also,
+
+\[
+f(2)=1
+\]
+
+Therefore, the function is continuous.
+
+Now, check differentiability:
+
+\[
+LHD=2
+\]
+
+\[
+RHD=2x\big|_{x=2}=4
+\]
+
+Since,
+
+\[
+LHD\neq RHD
+\]
+
+The function is continuous but not differentiable
+at \(x=2\).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm,
+    height=6cm,
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    xmin=-1, xmax=4,
+    ymin=-4, ymax=8,
+    grid=major,
+    samples=100
+]
+\addplot[blue, thick, domain=-1:2] {2*x-3};
+\addplot[red, thick, domain=2:3.5] {x^2-3};
+\addplot[black, only marks, mark=*, mark size=2pt]
+coordinates {(2,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+% ============================================================
+% END OF SECTION 03
+% ============================================================

@@ -1,0 +1,792 @@
+%================================================
+% SECTION 06: DIFFERENTIATION
+%================================================
+
+\begin{center}
+    {\LARGE\bfseries Section 04}\\[5pt]
+    {\Large\bfseries DIFFERENTIATION}\\[4pt]
+    
+\end{center}
+
+\vspace{3pt}
+\hrule
+\vspace{10pt}
+
+%================================================
+% PART 1: INTRODUCTION
+%================================================
+
+\section{Differentiation}
+
+Differentiation is a fundamental concept of calculus used to determine
+the rate of change of a function with respect to an independent variable.
+If \(y=f(x)\), its derivative is represented by:
+
+\[
+\frac{dy}{dx}=f'(x)
+\]
+
+%================================================
+% PART 2: FIRST PRINCIPLES
+%================================================
+
+\textbf{Main Rule of Differentiation}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=13cm,
+    height=8cm,
+    axis lines=left,
+    xmin=0, xmax=7,
+    ymin=-0.8, ymax=5.5,
+    xtick=\empty,
+    ytick=\empty,
+    xlabel={$x$},
+    ylabel={$y$},
+    xlabel style={
+        at={(axis description cs:1,0.09)},
+        anchor=west,
+        font=\large
+    },
+    ylabel style={
+        at={(axis description cs:0.02,1)},
+        anchor=south,
+        font=\large
+    },
+    clip=false,
+]
+
+% General increasing function curve
+\addplot[
+    domain=0.5:6.2,
+    samples=150,
+    smooth,
+    very thick,
+    blue
+] {0.45 + 0.12*x + 0.075*x^2};
+
+% Define two points
+\pgfmathsetmacro{\xa}{2.4}
+\pgfmathsetmacro{\xb}{5.1}
+\pgfmathsetmacro{\ya}{0.45+0.12*\xa+0.075*\xa^2}
+\pgfmathsetmacro{\yb}{0.45+0.12*\xb+0.075*\xb^2}
+
+% Vertical guide lines
+\draw[dashed, gray, thick]
+    (axis cs:\xa,0) -- (axis cs:\xa,\ya);
+
+\draw[dashed, gray, thick]
+    (axis cs:\xb,0) -- (axis cs:\xb,\yb);
+
+% Horizontal guide lines
+\draw[dotted, gray, thick]
+    (axis cs:0,\ya) -- (axis cs:\xa,\ya);
+
+\draw[dotted, gray, thick]
+    (axis cs:0,\yb) -- (axis cs:\xb,\yb);
+
+% Mark points P and Q
+\addplot[
+    only marks,
+    mark=*,
+    mark size=2.5pt,
+    blue
+] coordinates {
+    (\xa,\ya)
+    (\xb,\yb)
+};
+
+% Point P label
+\node[
+    above left,
+    font=\small,
+    fill=white,
+    inner sep=3pt
+] at (axis cs:\xa,\ya)
+{$P\,(x,f(x))$};
+
+% Point Q label
+\node[
+    above right,
+    font=\small,
+    fill=white,
+    inner sep=3pt
+] at (axis cs:\xb,\yb)
+{$Q\,(x+\Delta x,\ f(x+\Delta x))$};
+
+% Function value labels
+\node[
+    left,
+    font=\small,
+    fill=white,
+    inner sep=2pt
+] at (axis cs:0,\ya)
+{$f(x)$};
+
+\node[
+    left,
+    font=\small,
+    fill=white,
+    inner sep=2pt
+] at (axis cs:0,\yb)
+{$f(x+\Delta x)$};
+
+% Delta y indicator
+\draw[
+    <->,
+    red,
+    thick
+] (axis cs:5.45,\ya) -- (axis cs:5.45,\yb);
+
+\node[
+    right,
+    font=\large,
+    text=red,
+    fill=white,
+    inner sep=2pt
+] at (axis cs:5.45,{(\ya+\yb)/2})
+{$\Delta y$};
+
+% Delta x indicator
+\draw[
+    <->,
+    red,
+    thick
+] (axis cs:\xa,-0.48) -- (axis cs:\xb,-0.48);
+
+\node[
+    below,
+    font=\large,
+    text=red
+] at (axis cs:{(\xa+\xb)/2},-0.48)
+{$\Delta x$};
+
+% X-coordinate labels
+\node[
+    below,
+    font=\small
+] at (axis cs:\xa,0)
+{$x$};
+
+\node[
+    below,
+    font=\small
+] at (axis cs:\xb,0)
+{$x+\Delta x$};
+
+% Function curve label
+\node[
+    above,
+    font=\large,
+    text=blue
+] at (axis cs:5.8,4.0)
+{$y=f(x)$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Let \(y=f(x)\) be a differentiable function.
+
+Suppose \(x\) receives a small increment \(h\). Consequently,
+the corresponding change in \(y\) is:
+
+\[
+\Delta y=f(x+h)-f(x)
+\]
+
+The average rate of change of the function is:
+
+\[
+\frac{\Delta y}{h}
+=
+\frac{f(x+h)-f(x)}{h}
+\]
+
+As the increment \(h\) approaches zero, the average rate of change
+approaches the instantaneous rate of change.
+
+Therefore, the derivative is defined as:
+
+\[
+\boxed{
+f'(x)=\frac{dy}{dx}
+=
+\lim_{h\to 0}
+\frac{f(x+h)-f(x)}{h}
+}
+\]
+
+This is called the First Principle of Differentiation.
+
+\subsection{Derivatives Using First Principles}
+
+\textbf{Example 1:} Derivative of \(f(x)=x^2\)
+
+\textbf{Given:}
+
+\[
+f(x)=x^2
+\]
+
+Using the first principle:
+
+\[
+f'(x)=\lim_{h\to0}
+\frac{f(x+h)-f(x)}{h}
+\]
+
+Substituting the function:
+
+\[
+=\lim_{h\to0}
+\frac{(x+h)^2-x^2}{h}
+\]
+
+Expanding:
+
+\[
+=\lim_{h\to0}
+\frac{x^2+2xh+h^2-x^2}{h}
+\]
+
+Taking common factors:
+
+\[
+=\lim_{h\to0}
+\frac{h(2x+h)}{h}
+\]
+
+Cancelling \(h\):
+
+\[
+=\lim_{h\to0}(2x+h)
+\]
+
+Taking the limit:
+
+\[
+\boxed{f'(x)=2x}
+\]
+
+\textbf{Example 2:} Derivative of \(f(x)=e^x\)
+
+\textbf{Given:}
+
+\[
+f(x)=e^x
+\]
+
+Using the first principle:
+
+\[
+f'(x)=
+\lim_{h\to0}
+\frac{e^{x+h}-e^x}{h}
+\]
+
+Using the exponent rule:
+
+\[
+e^{x+h}=e^x e^h
+\]
+
+Therefore:
+
+\[
+=e^x\lim_{h\to0}\frac{e^h-1}{h}
+\]
+
+Using the standard limit:
+
+\[
+\lim_{h\to0}\frac{e^h-1}{h}=1
+\]
+
+Hence:
+
+\[
+\boxed{f'(x)=e^x}
+\]
+
+
+%================================================
+% PART 4: STANDARD FORMULAS
+%================================================
+
+\medskip
+\subsection{Standard Differentiation Formulas}
+
+\textbf{A. Basic Algebraic Formulas}
+
+\renewcommand{\arraystretch}{1.6}
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\textbf{No.} & \textbf{Formula}\\
+\midrule
+1 & \(\displaystyle \frac{d}{dx}(c)=0\)\\
+2 & \(\displaystyle \frac{d}{dx}(x)=1\)\\
+3 & \(\displaystyle \frac{d}{dx}(x^n)=nx^{n-1}\)\\
+4 & \(\displaystyle \frac{d}{dx}(\sqrt{x})=\frac{1}{2\sqrt{x}}\)\\
+5 & \(\displaystyle \frac{d}{dx}\left(\frac{1}{x}\right)=-\frac{1}{x^2}\)\\
+6 & \(\displaystyle \frac{d}{dx}(u\pm v)=u'\pm v'\)\\
+7 & \(\displaystyle \frac{d}{dx}(cu)=cu'\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here, \(c\) is a constant and \(u,v\) are differentiable functions.
+
+\textbf{B. Exponential and Logarithmic Formulas}
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\textbf{No.} & \textbf{Formula}\\
+\midrule
+1 & \(\displaystyle \frac{d}{dx}(e^x)=e^x\)\\
+2 & \(\displaystyle \frac{d}{dx}(a^x)=a^x\ln a\)\\
+3 & \(\displaystyle \frac{d}{dx}(\ln x)=\frac{1}{x}\)\\
+4 & \(\displaystyle \frac{d}{dx}(\log_a x)=\frac{1}{x\ln a}\)\\
+5 & \(\displaystyle \frac{d}{dx}(e^u)=e^u u'\)\\
+6 & \(\displaystyle \frac{d}{dx}(\ln u)=\frac{u'}{u}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\textbf{C. Trigonometric Formulas}
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\textbf{No.} & \textbf{Formula}\\
+\midrule
+1 & \(\displaystyle \frac{d}{dx}(\sin x)=\cos x\)\\
+2 & \(\displaystyle \frac{d}{dx}(\cos x)=-\sin x\)\\
+3 & \(\displaystyle \frac{d}{dx}(\tan x)=\sec^2 x\)\\
+4 & \(\displaystyle \frac{d}{dx}(\cot x)=-\csc^2 x\)\\
+5 & \(\displaystyle \frac{d}{dx}(\sec x)=\sec x\tan x\)\\
+6 & \(\displaystyle \frac{d}{dx}(\csc x)=-\csc x\cot x\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{D. Inverse Trigonometric Formulas}
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\textbf{No.} & \textbf{Formula}\\
+\midrule
+1 & \(\displaystyle \frac{d}{dx}(\sin^{-1}x)=\frac{1}{\sqrt{1-x^2}}\)\\
+2 & \(\displaystyle \frac{d}{dx}(\cos^{-1}x)=\frac{-1}{\sqrt{1-x^2}}\)\\
+3 & \(\displaystyle \frac{d}{dx}(\tan^{-1}x)=\frac{1}{1+x^2}\)\\
+4 & \(\displaystyle \frac{d}{dx}(\cot^{-1}x)=\frac{-1}{1+x^2}\)\\
+5 & \(\displaystyle \frac{d}{dx}(\sec^{-1}x)=\frac{1}{|x|\sqrt{x^2-1}}\)\\
+6 & \(\displaystyle \frac{d}{dx}(\csc^{-1}x)=\frac{-1}{|x|\sqrt{x^2-1}}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The inverse trigonometric formulas use the standard principal branches.
+The last two formulas are valid for \(|x|>1\).
+
+\medskip
+\textbf{E. Important Rules of Differentiation}
+
+\textbf{1. Product Rule}
+
+If \(y=uv\), then:
+
+\[
+\boxed{
+\frac{dy}{dx}=u\frac{dv}{dx}+v\frac{du}{dx}
+}
+\]
+
+\textbf{2. Quotient Rule}
+
+If \(y=\frac{u}{v}\), then:
+
+\[
+\boxed{
+\frac{dy}{dx}
+=
+\frac{v\frac{du}{dx}-u\frac{dv}{dx}}{v^2}
+}
+\]
+
+\newpage
+\textbf{3. Chain Rule}
+
+If \(y=f(g(x))\), then:
+
+\[
+\boxed{
+\frac{dy}{dx}=f'(g(x))g'(x)
+}
+\]
+
+Alternatively:
+
+\[
+\frac{dy}{dx}
+=
+\frac{dy}{du}\cdot\frac{du}{dx}
+\]
+
+\textbf{4. Logarithmic Differentiation}
+
+If \(y=u^v\), where \(u>0\), then:
+
+\[
+\ln y=v\ln u
+\]
+
+Differentiating:
+
+\[
+\boxed{
+\frac{dy}{dx}
+=
+u^v\left(v'\ln u+\frac{vu'}{u}\right)
+}
+\]
+
+%================================================
+% PART 6: WORKED EXAMPLES
+%================================================
+
+\newpage
+\textbf{\Large Examples: Differentiation}
+
+\textbf{Example 1:} Basic Power Rule
+
+Find the derivative of:
+
+\[
+y=5x^4+3x^2-7x+9
+\]
+
+Using the power rule:
+
+\[
+\frac{dy}{dx}
+=
+5(4x^3)+3(2x)-7(1)+0
+\]
+
+\[
+\boxed{
+\frac{dy}{dx}=20x^3+6x-7
+}
+\]
+
+\textbf{Example 2:} Product Rule
+
+Find the derivative of:
+
+\[
+y=x^2e^x
+\]
+
+Let:
+
+\[
+u=x^2,\qquad v=e^x
+\]
+
+Then:
+
+\[
+u'=2x,\qquad v'=e^x
+\]
+
+Using the product rule:
+
+\[
+\frac{dy}{dx}=uv'+vu'
+\]
+
+\[
+=x^2e^x+2xe^x
+\]
+
+\[
+\boxed{
+\frac{dy}{dx}=e^x(x^2+2x)
+}
+\]
+
+\textbf{Example 3:} Quotient Rule
+
+Find the derivative of:
+
+\[
+y=\frac{x^2+1}{x}
+\]
+
+Let:
+
+\[
+u=x^2+1,\qquad v=x
+\]
+
+Therefore:
+
+\[
+u'=2x,\qquad v'=1
+\]
+
+Using the quotient rule:
+
+\[
+\frac{dy}{dx}
+=
+\frac{x(2x)-(x^2+1)(1)}{x^2}
+\]
+
+\[
+=\frac{2x^2-x^2-1}{x^2}
+\]
+
+\[
+\boxed{
+\frac{dy}{dx}=1-\frac{1}{x^2}
+}
+\]
+
+\textbf{Example 4:} Chain Rule
+
+Find the derivative of:
+
+\[
+y=(3x^2+2)^5
+\]
+
+Let:
+
+\[
+u=3x^2+2
+\]
+
+Then:
+
+\[
+\frac{dy}{du}=5u^4
+\]
+
+\[
+\frac{du}{dx}=6x
+\]
+
+Using the chain rule:
+
+\[
+\frac{dy}{dx}
+=
+\frac{dy}{du}\cdot\frac{du}{dx}
+\]
+
+\[
+=5(3x^2+2)^4(6x)
+\]
+
+\[
+\boxed{
+\frac{dy}{dx}=30x(3x^2+2)^4
+}
+\]
+
+\textbf{Example 5:} Exponential and Logarithmic Functions
+
+Find the derivative of:
+
+\[
+y=\ln(e^{x^2}+1)
+\]
+
+Using the chain rule:
+
+\[
+\frac{dy}{dx}
+=
+\frac{1}{e^{x^2}+1}
+\cdot\frac{d}{dx}(e^{x^2}+1)
+\]
+
+\[
+=
+\frac{1}{e^{x^2}+1}\cdot e^{x^2}(2x)
+\]
+
+\[
+\boxed{
+\frac{dy}{dx}
+=
+\frac{2xe^{x^2}}{e^{x^2}+1}
+}
+\]
+
+\textbf{Example 6:} Trigonometric Differentiation
+
+Find the derivative of:
+
+\[
+y=\sin x\cos x
+\]
+
+Using the product rule:
+
+\[
+\frac{dy}{dx}
+=
+\cos x\cos x+\sin x(-\sin x)
+\]
+
+\[
+=\cos^2x-\sin^2x
+\]
+
+Using the double-angle identity:
+
+\[
+\boxed{
+\frac{dy}{dx}=\cos 2x
+}
+\]
+
+\textbf{Example 7:} Logarithmic Differentiation
+
+Find the derivative of:
+
+\[
+y=x^x,\qquad x>0
+\]
+
+Taking natural logarithms:
+
+\[
+\ln y=x\ln x
+\]
+
+Differentiating both sides:
+
+\[
+\frac{1}{y}\frac{dy}{dx}
+=
+\ln x+x\frac{1}{x}
+\]
+
+\[
+\frac{1}{y}\frac{dy}{dx}=\ln x+1
+\]
+
+Multiplying by \(y=x^x\):
+
+\[
+\boxed{
+\frac{dy}{dx}=x^x(\ln x+1)
+}
+\]
+
+\newpage
+\textbf{Example 8:} Parametric Differentiation
+
+Given:
+
+\[
+x=t^2+1,\qquad y=t^3+2t
+\]
+
+Find \(\frac{dy}{dx}\).
+
+First:
+
+\[
+\frac{dx}{dt}=2t
+\]
+
+\[
+\frac{dy}{dt}=3t^2+2
+\]
+
+Using the parametric differentiation rule:
+
+\[
+\frac{dy}{dx}
+=
+\frac{3t^2+2}{2t}
+\]
+
+\[
+\boxed{
+\frac{dy}{dx}=\frac{3t^2+2}{2t}
+}
+\]
+
+\textbf{Example 9:} Inverse Trigonometric Differentiation
+
+Find the derivative of:
+
+\[
+y=\tan^{-1}(3x^2)
+\]
+
+Using the chain rule:
+
+\[
+\frac{dy}{dx}
+=
+\frac{1}{1+(3x^2)^2}\cdot6x
+\]
+
+Therefore:
+
+\[
+\boxed{
+\frac{dy}{dx}=\frac{6x}{1+9x^4}
+}
+\]
+
+\textbf{Example 10:} Advanced Chain Rule
+
+Find the derivative of:
+
+\[
+y=\tan(\ln(\sin(e^{x^2})))
+\]
+
+Applying the chain rule from outside to inside:
+
+\[
+\frac{dy}{dx}
+=
+\sec^2(\ln(\sin(e^{x^2})))
+\cdot
+\frac{d}{dx}[\ln(\sin(e^{x^2}))]
+\]
+
+Now:
+
+\[
+\frac{d}{dx}[\ln(\sin(e^{x^2}))]
+=
+\frac{\cos(e^{x^2})}{\sin(e^{x^2})}
+\cdot e^{x^2}\cdot2x
+\]
+
+Therefore:
+
+\[
+\boxed{
+\frac{dy}{dx}
+=
+2xe^{x^2}\cot(e^{x^2})
+\sec^2(\ln(\sin(e^{x^2})))
+}
+\]
+

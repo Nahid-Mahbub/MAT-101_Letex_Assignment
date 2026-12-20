@@ -1,0 +1,578 @@
+%================================================
+% SECTION 08: INTEGRATION
+%================================================
+
+\begin{center}
+    {\LARGE\bfseries Section 06}\\[4pt]
+    {\Large\bfseries Integration}\\[4pt]
+    {\large Basic Rules, Substitution, Integration by Parts and Box Method}
+\end{center}
+
+\vspace{-4pt}
+\hrule
+\vspace{10pt}
+
+%================================================
+% PART 1: BASIC THEORY
+%================================================
+
+\section{Integration}
+
+Integration is the reverse process of differentiation. It is used
+to find the original function when its derivative is known.
+
+The general form of an indefinite integral is:
+
+\[
+\boxed{\int f(x)\,dx = F(x)+C}
+\]
+
+where:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \(f(x)\) is the given function.
+    \item \(F(x)\) is its antiderivative.
+    \item \(C\) is the constant of integration.
+\end{itemize}
+
+\textbf{Fundamental Integration Rules}
+
+The following formulas are essential for solving integration problems.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{ll}
+\toprule
+\textbf{Rule} & \textbf{Formula}\\
+\midrule
+Power Rule &
+\(\displaystyle \int x^n\,dx
+= \frac{x^{n+1}}{n+1}+C,\quad n\neq -1\)\\
+
+Constant Rule &
+\(\displaystyle \int a\,dx=ax+C\)\\
+
+Constant Multiple Rule &
+\(\displaystyle \int af(x)\,dx
+=a\int f(x)\,dx\)\\
+
+Exponential Rule &
+\(\displaystyle \int e^x\,dx=e^x+C\)\\
+
+General Exponential Rule &
+\(\displaystyle \int e^{ax}\,dx
+=\frac{e^{ax}}{a}+C\)\\
+
+Reciprocal Rule &
+\(\displaystyle \int \frac{1}{x}\,dx
+=\ln|x|+C\)\\
+
+Sine Rule &
+\(\displaystyle \int \sin x\,dx=-\cos x+C\)\\
+
+Cosine Rule &
+\(\displaystyle \int \cos x\,dx=\sin x+C\)\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\newpage
+\subsection{The Substitution Method}
+
+The substitution method simplifies an integral by replacing a
+complicated expression with a new variable.
+
+It is particularly useful when the integrand contains a function
+and its derivative.
+
+{General Formula:}
+
+Let
+\[
+u=g(x)
+\]
+
+Then,
+\[
+du=g'(x)\,dx
+\]
+
+Therefore,
+\[
+\boxed{
+\int f(g(x))g'(x)\,dx
+=
+\int f(u)\,du
+}
+\]
+
+{Steps to Follow:}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+    \item Identify the inner function.
+    \item Substitute the inner function with \(u\).
+    \item Differentiate to obtain \(du\).
+    \item Rewrite the entire integral in terms of \(u\).
+    \item Integrate and substitute the original expression back.
+\end{enumerate}
+
+
+\subsection{Integration by Parts}
+
+Integration by Parts is derived from the product rule of
+differentiation.
+
+{Formula:}
+
+\[
+\boxed{
+\int u\,dv=uv-\int v\,du
+}
+\]
+
+where:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \(u\) is the function to be differentiated.
+    \item \(dv\) is the function to be integrated.
+    \item \(du\) is the derivative of \(u\).
+    \item \(v\) is the integral of \(dv\).
+\end{itemize}
+
+\newpage
+\subsection{LIATE Rule}
+
+LIATE helps determine which function should be selected as \(u\).
+
+The priority order is:
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{cll}
+\toprule
+\textbf{Priority} & \textbf{Category} & \textbf{Example}\\
+\midrule
+1 & Logarithmic & \(\ln x,\ \log x\)\\
+2 & Inverse Trigonometric & \(\tan^{-1}x,\ \sin^{-1}x\)\\
+3 & Algebraic & \(x,\ x^2,\ 3x\)\\
+4 & Trigonometric & \(\sin x,\ \cos x\)\\
+5 & Exponential & \(e^x,\ 2^x\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Rule:}
+The function with the highest priority is generally selected as \(u\),
+and the remaining part is selected as \(dv\).
+
+\subsection{The Box Method (Tabular Integration)}
+
+The Box Method is a shortcut for Integration by Parts.
+It is especially useful when one function is a polynomial that
+eventually becomes zero after repeated differentiation.
+
+{Procedure:}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+    \item Create two columns: D (Derivatives) and I (Integrals).
+    \item Place the polynomial in the D column.
+    \item Place the remaining function in the I column.
+    \item Differentiate the D column repeatedly until it becomes zero.
+    \item Integrate the I column repeatedly.
+    \item Multiply diagonally, using alternating signs:
+    \[
+    +,\ -,\ +,\ -,\ \ldots
+    \]
+\end{enumerate}
+
+{General Pattern:}
+
+\[
+\boxed{
+\int u\,dv
+=
+u v_1-u'v_2+u''v_3-\cdots
+}
+\]
+
+where \(v_1,v_2,v_3,\ldots\) are successive integrals
+of the function in the I column.
+
+\textbf{Important Note:}
+
+If neither function becomes zero through repeated differentiation
+(e.g., \(e^x\cos x\)), use the cyclic method.
+In this case, apply Integration by Parts twice and solve
+the resulting equation algebraically.
+
+%================================================
+% PART 2: WORKED EXAMPLES
+%================================================
+
+\newpage
+\textbf{\Large Examples: Integration}
+
+The following problems demonstrate the major integration
+techniques step by step.
+
+%------------------------------------------------
+% EXAMPLE 1
+%------------------------------------------------
+
+\textbf{Example 1:} Evaluate
+\[
+\int x(x^2+x-1)\,dx
+\]
+
+\textbf{Solution:}
+
+Expanding the expression,
+
+\[
+= \int (x^3+x^2-x)\,dx
+\]
+
+Applying the Power Rule,
+
+\[
+= \int x^3\,dx+\int x^2\,dx-\int x\,dx
+\]
+
+Therefore,
+
+\[
+\boxed{
+\frac{x^4}{4}+\frac{x^3}{3}-\frac{x^2}{2}+C
+}
+\]
+
+\vspace{10pt}
+
+%------------------------------------------------
+% EXAMPLE 2
+%------------------------------------------------
+
+\textbf{Example 2:} Evaluate
+\[
+\int \frac{\cos(\ln x)}{x}\,dx
+\]
+
+\textbf{Solution:}
+
+Let,
+\[
+u=\ln x
+\]
+
+Differentiating both sides,
+
+\[
+du=\frac{1}{x}\,dx
+\]
+
+Substituting,
+
+\[
+= \int \cos u\,du
+\]
+
+Integrating,
+
+\[
+= \sin u+C
+\]
+
+Substituting back,
+
+\[
+\boxed{
+\sin(\ln x)+C
+}
+\]
+
+\vspace{10pt}
+
+%------------------------------------------------
+% EXAMPLE 3
+%------------------------------------------------
+
+\textbf{Example 3:} Evaluate
+\[
+\int 3x^2\sqrt{x^3-2}\,dx
+\]
+
+\textbf{Solution:}
+
+Let,
+\[
+u=x^3-2
+\]
+
+Differentiating,
+
+\[
+du=3x^2\,dx
+\]
+
+Substituting,
+
+\[
+= \int u^{1/2}\,du
+\]
+
+Applying the Power Rule,
+
+\[
+= \frac{u^{3/2}}{3/2}+C
+\]
+
+\[
+= \frac{2}{3}u^{3/2}+C
+\]
+
+Substituting back,
+
+\[
+\boxed{
+\frac{2}{3}(x^3-2)^{3/2}+C
+}
+\]
+
+\vspace{10pt}
+
+%------------------------------------------------
+% EXAMPLE 4
+%------------------------------------------------
+
+\textbf{Example 4:} Evaluate
+\[
+\int x\ln x\,dx
+\]
+
+\textbf{Solution:}
+
+Using the LIATE rule, logarithmic functions have
+higher priority than algebraic functions.
+
+Let,
+\[
+u=\ln x,\qquad dv=x\,dx
+\]
+
+Differentiating and integrating,
+
+\[
+du=\frac{1}{x}\,dx
+\]
+
+\[
+v=\frac{x^2}{2}
+\]
+
+Using Integration by Parts,
+
+\[
+\int u\,dv=uv-\int v\,du
+\]
+
+Substituting,
+
+\[
+= \frac{x^2}{2}\ln x
+-\int \frac{x^2}{2}\cdot\frac{1}{x}\,dx
+\]
+
+\[
+= \frac{x^2}{2}\ln x-\frac{1}{2}\int x\,dx
+\]
+
+Therefore,
+
+\[
+\boxed{
+\frac{x^2}{2}\ln x-\frac{x^2}{4}+C
+}
+\]
+
+\vspace{10pt}
+
+%------------------------------------------------
+% EXAMPLE 5
+%------------------------------------------------
+
+\textbf{Example 5:} Evaluate
+\[
+\int x^2e^{3x}\,dx
+\]
+
+\textbf{Solution:}
+
+Using the Box Method, differentiate \(x^2\) repeatedly
+and integrate \(e^{3x}\) repeatedly.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{c|c|c}
+\textbf{Sign} & \textbf{D (Derivatives)} &
+\textbf{I (Integrals)}\\
+\hline
+\(+\) & \(x^2\) & \(\displaystyle e^{3x}\)\\
+\(-\) & \(2x\) & \(\displaystyle \frac{e^{3x}}{3}\)\\
+\(+\) & \(2\) & \(\displaystyle \frac{e^{3x}}{9}\)\\
+\(-\) & \(0\) & \(\displaystyle \frac{e^{3x}}{27}\)\\
+\end{tabular}
+\end{center}
+
+Multiplying diagonally with alternating signs,
+
+\[
+= x^2\left(\frac{e^{3x}}{3}\right)
+-2x\left(\frac{e^{3x}}{9}\right)
++2\left(\frac{e^{3x}}{27}\right)+C
+\]
+
+Taking \(e^{3x}\) common,
+
+\[
+\boxed{
+e^{3x}\left(
+\frac{x^2}{3}-\frac{2x}{9}+\frac{2}{27}
+\right)+C
+}
+\]
+
+\vspace{10pt}
+
+%------------------------------------------------
+% EXAMPLE 6
+%------------------------------------------------
+
+\textbf{Example 6:} Evaluate
+\[
+\int e^x\cos x\,dx
+\]
+
+\textbf{Solution:}
+
+Let,
+\[
+I=\int e^x\cos x\,dx
+\]
+
+Applying Integration by Parts,
+
+\[
+u=e^x,\qquad dv=\cos x\,dx
+\]
+
+Therefore,
+
+\[
+du=e^x\,dx,\qquad v=\sin x
+\]
+
+Using the formula,
+
+\[
+I=e^x\sin x-\int e^x\sin x\,dx
+\]
+
+Again, applying Integration by Parts, let
+
+\[
+J=\int e^x\sin x\,dx
+\]
+
+Choose,
+
+\[
+u=e^x,\qquad dv=\sin x\,dx
+\]
+
+Then,
+
+\[
+du=e^x\,dx,\qquad v=-\cos x
+\]
+
+Therefore,
+
+\[
+J=-e^x\cos x+\int e^x\cos x\,dx
+\]
+
+Since \(I=\int e^x\cos x\,dx\),
+
+\[
+J=-e^x\cos x+I
+\]
+
+Substituting into the first equation,
+
+\[
+I=e^x\sin x-(-e^x\cos x+I)
+\]
+
+Simplifying,
+
+\[
+I=e^x\sin x+e^x\cos x-I
+\]
+
+\[
+2I=e^x(\sin x+\cos x)
+\]
+
+Therefore,
+
+\[
+\boxed{
+I=\frac{e^x}{2}(\sin x+\cos x)+C
+}
+\]
+
+\vspace{10pt}
+
+%------------------------------------------------
+% EXAMPLE 7
+%------------------------------------------------
+
+\newpage
+\textbf{Example 7:} Evaluate
+\[
+\int x^2\cos x\,dx
+\]
+
+\textbf{Solution:}
+
+Using the Box Method, differentiate \(x^2\)
+and integrate \(\cos x\) repeatedly.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{c|c|c}
+\textbf{Sign} & \textbf{D (Derivatives)} &
+\textbf{I (Integrals)}\\
+\hline
+\(+\) & \(x^2\) & \(\cos x\)\\
+\(-\) & \(2x\) & \(\sin x\)\\
+\(+\) & \(2\) & \(-\cos x\)\\
+\(-\) & \(0\) & \(-\sin x\)\\
+\end{tabular}
+\end{center}
+
+Multiplying diagonally,
+
+\[
+= x^2\sin x-2x(-\cos x)+2(-\sin x)+C
+\]
+
+Simplifying,
+
+\[
+\boxed{
+x^2\sin x+2x\cos x-2\sin x+C
+}
+\]
