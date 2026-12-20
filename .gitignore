@@ -1,0 +1,26 @@
+
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex
+*.synctex.gz
+*.toc
+*.log
+*.xdv
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Editor settings
+.vscode/
+.idea/
